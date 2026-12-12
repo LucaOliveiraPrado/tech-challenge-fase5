@@ -107,3 +107,15 @@ Formato: problema, alternativas, decisão e evidência. Números de
   - Com 100 positivos no teste, um ganho só conta se o IC pareado for positivo.
   - O caminho de fallback garante que, sem ganho estatístico, vai para produção o modelo mais simples que passa nos critérios absolutos.
   - Nove testes cobrem aprovação, fallback, reprovação total, métrica ausente e limites exatos (`tests/test_gate.py`).
+
+## D10. Versões locais travadas nas do Databricks serverless
+
+- **Problema:** o modelo é serializado com scikit-learn. Treinar numa versão e servir em outra pode quebrar a leitura ou mudar resultados.
+- **Alternativas:**
+  - usar as versões mais novas localmente (scikit-learn 1.10);
+  - instalar versões novas no Databricks;
+  - travar o ambiente local no ambiente serverless versão 4.
+- **Decisão:** travar no `pyproject.toml` as versões medidas no job de capacidades: scikit-learn 1.6.1, pandas 2.2.3, numpy 2.1.3, pyarrow 19.0.1, MLflow 2.22.0, lightgbm 4.7.0, openpyxl 3.1.5 e pyyaml 6.0.2, com Python 3.12.
+- **Evidência:**
+  - job `f0-teste-capacidades` (`docs/ambiente_databricks.md`);
+  - depois da troca, `reports/analise_alvo.json` e `reports/qualidade_dados.json` foram regenerados idênticos, byte a byte, e os 54 testes passam.

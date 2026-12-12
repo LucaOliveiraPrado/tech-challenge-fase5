@@ -5,7 +5,8 @@ Versão 0.4, 12/12/2026. Status:
 - base baixada em `data/raw/` (fonte oficial: github.com/FIAP/Pos_Tech_DTAT, pasta "Fase 5/Datathon");
 - **alvo decidido (D1: Pedra Quartzo em t+1)**, ver `docs/problema_e_alvo.md`;
 - F1 concluída; F3 e F4 implementadas e testadas localmente (`docs/transformacoes.md`), faltando levar para tabelas Delta;
-- aguardando conta Databricks.
+- F10 (gate) congelado na tag `gate-v1`; módulos de avaliação e treino prontos e testados com dados sintéticos;
+- **F0 concluída**: workspace Free Edition criado, CLI autenticado, matriz em `docs/ambiente_databricks.md`.
 
 > Este documento é o contrato de trabalho do projeto. Cada etapa vira uma
 > **Funcionalidade** com cenários Dado/Quando/Então que funcionam como critério

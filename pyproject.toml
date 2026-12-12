@@ -3,14 +3,18 @@ name = "passos-magicos-mlops"
 version = "0.1.0"
 description = "Datathon Fase 5 (Pos Tech FIAP): pipeline de ML na Databricks para apoiar o acompanhamento pedagogico da Associacao Passos Magicos"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.13"
+# Versões travadas nas do ambiente serverless versão 4 do Databricks (docs/ambiente_databricks.md),
+# para o modelo treinado em um lado abrir sem diferença no outro (decisão D10).
 dependencies = [
-    "numpy>=1.26",
-    "pandas>=2.2",
-    "openpyxl>=3.1",
-    "pyyaml>=6.0",
-    "scikit-learn>=1.5",
-    "pyarrow>=26.0.1",
+    "numpy==2.1.3",
+    "pandas==2.2.3",
+    "openpyxl==3.1.5",
+    "pyyaml==6.0.2",
+    "scikit-learn==1.6.1",
+    "pyarrow==19.0.1",
+    "lightgbm==4.7.0",
+    "mlflow-skinny==2.22.0",
 ]
 
 [dependency-groups]

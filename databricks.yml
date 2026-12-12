@@ -21,6 +21,10 @@ variables:
   modelo:
     description: Modelo registrado no Unity Catalog
     default: workspace.pm_ml.risco_quartzo_t1
+  warehouse_id:
+    description: SQL warehouse usado pelo App (consultas e log de chamadas)
+    lookup:
+      warehouse: "Serverless Starter Warehouse"
 
 artifacts:
   pacote:
@@ -116,6 +120,48 @@ resources:
             dependencies:
               - ./dist/*.whl
               - matplotlib
+
+    operacao_sombra:
+      name: passos-magicos-operacao-sombra
+      description: "Inferência em lote do último ano com a versão do alias (modo sombra) e monitoramento de drift, previsões e operação. Agendado toda segunda às 7h; pausado para poupar a cota do Free Edition."
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0 7 ? * MON"
+        timezone_id: America/Sao_Paulo
+        pause_status: PAUSED
+      tasks:
+        - task_key: inferencia_lote
+          environment_key: padrao
+          spark_python_task:
+            python_file: ./pipelines/06_inferencia_lote.py
+            parameters: ["--catalogo", "${var.catalogo}", "--modelo", "${var.modelo}", "--alias", "sombra"]
+        - task_key: monitoramento
+          depends_on: [{task_key: inferencia_lote}]
+          environment_key: padrao
+          spark_python_task:
+            python_file: ./pipelines/07_monitoramento.py
+            parameters: ["--catalogo", "${var.catalogo}", "--modelo", "${var.modelo}", "--alias", "sombra"]
+      environments:
+        - environment_key: padrao
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ./dist/*.whl
+
+  apps:
+    radar_app:
+      name: radar-apoio-pedagogico
+      description: "Radar de Apoio Pedagógico: consulta ao modelo (modo sombra), lote agregado, monitoramento e uso responsável."
+      source_code_path: ./app
+      resources:
+        - name: serving-endpoint
+          serving_endpoint:
+            name: radar-apoio-pedagogico
+            permission: CAN_QUERY
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
 
 targets:
   dev:

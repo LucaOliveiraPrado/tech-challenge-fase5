@@ -202,3 +202,41 @@ Formato: problema, alternativas, decisão e evidência. Números de
   - pré-checagem de A2 e A5 no treino antes do run oficial;
   - treino com as três transições disponíveis.
 - **Evidência:** o arquivo não é lido pelo código atual; o teste 2024→2025 não será usado para promover nenhuma versão.
+
+## D18. Log de inferências próprio (plano B do Free Edition)
+
+- **Problema:** monitorar exige registrar entradas, saídas e latência de cada chamada. As inference tables do Model Serving não estão disponíveis no Free Edition ("not currently supported for this endpoint type", em `scripts/ativar_log_endpoint.py`).
+- **Decisão:** tabela `pm_monitor.log_inferencias`, com uma linha por registro enviado.
+  - O lote grava direto pelo Spark.
+  - App e cliente gravam por `INSERT` parametrizado no SQL warehouse (`log_inferencias.montar_insert`); nenhum valor é concatenado no SQL.
+  - O RA não entra no log.
+- **Evidência:**
+  - 1.062 linhas do lote na primeira execução;
+  - as três origens gravando na mesma tabela (`reports/operacao.json`): lote com 1.062 registros, App com 6 chamadas (3 registros recusados) e cliente com 9 chamadas e 11 registros (6 recusados);
+  - teste de que um texto malicioso vira parâmetro e nunca SQL (`tests/test_monitor.py`).
+
+## D19. App no Databricks Apps, sem depender do pacote, com menor privilégio
+
+- **Problema:** o enunciado pede um cliente ou interface leve que consuma a previsão e a explique, sem apresentá-la como decisão.
+- **Decisão:** App Streamlit declarado no bundle, com os recursos endpoint (CAN_QUERY) e SQL warehouse (CAN_USE).
+  - Ele lê o contrato de `app/contrato.json`, gerado do código e verificado por teste.
+  - Mostra sempre o status do gate.
+  - No lote, exibe só agregados, com supressão de grupos menores que 5.
+  - O service principal só tem SELECT nas tabelas de previsão e monitoramento e MODIFY no log.
+- **Evidência:**
+  - `bundle run radar_app` iniciou o App com a compute ACTIVE e o deploy SUCCEEDED; os 9 comandos de permissão do `scripts/conceder_permissoes_app.py` foram aplicados;
+  - teste no navegador, depois do consentimento OAuth do usuário: os 3 perfis sintéticos receberam previsão, o IDA 15 recebeu erro por registro (HTTP 200) e o texto em campo numérico foi barrado pela assinatura (HTTP 400); as abas de lote e monitoramento leram as tabelas, e cada chamada entrou no log com `origem = app`.
+
+## D20. Monitoramento por PSI com faixa de ausentes e drift simulado como prova
+
+- **Problema:** detectar quando os dados ou as previsões mudam o bastante para não confiar no modelo, e provar que o alerta funciona.
+- **Decisão:**
+  - PSI por feature contra o treino, com faixa própria para ausentes e KS como apoio;
+  - PSI das probabilidades e variação da proporção acima do limiar;
+  - limites em `config/monitoramento.yaml`;
+  - um cenário sintético deslocado (IDA -2,0, IEG -1,5, IPV -1,0, com INDE e Pedra recalculados) em toda execução;
+  - job agendado e pausado por causa da cota.
+- **Evidência (`reports/operacao.json`):**
+  - drift real com 8 features em ação. O IPP tem PSI 4,18 só por cobertura (45% de ausentes para 0%, com a média estável); IPS, IAA, notas e IPV mudaram de valor.
+  - A proporção acima do limiar subiu de 13,5% para 25,1%.
+  - O drift simulado disparou 19 alertas, com a proporção acima do limiar em 43,6%.

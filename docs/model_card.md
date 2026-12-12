@@ -65,7 +65,7 @@ amostra suficiente para conclusões.
 
 1. **Não aprovado.** O recall de 0,52 e o recall de 0,45 nas meninas ficaram abaixo dos mínimos definidos antes do teste. Na prática, cerca de metade dos estudantes que chegam a Quartzo não é sinalizada no threshold atual.
 2. **Diferença entre grupos.** O recall nas meninas é menor que nos meninos (0,45 contra 0,57). Isso precisa ser investigado antes de qualquer uso operacional.
-3. **Mudança entre anos.** Em 2025 a ONG reestruturou as fases e criou a metodologia da Casa Mágica, e a prevalência subiu para 13,3%. Mudanças assim podem degradar o modelo e exigem monitoramento de drift (F13 do plano).
+3. **Mudança entre anos.** Em 2025 a ONG reestruturou as fases e criou a metodologia da Casa Mágica, e a prevalência subiu para 13,3%. Mudanças assim podem degradar o modelo e exigem o monitoramento de `docs/monitoring_plan.md`. A primeira execução encontrou PSI de ação em 8 features e a proporção acima do limiar subindo de 13,5% para 25,1% no lote de 2025.
 4. **Viés de seleção.** O modelo só aprende com quem continuou no programa: entre 26% e 30% dos estudantes não têm par no ano seguinte.
 5. **Volume pequeno.** Com 123 positivos no treino, os intervalos de confiança são largos e modelos mais complexos não superaram a regressão logística.
 

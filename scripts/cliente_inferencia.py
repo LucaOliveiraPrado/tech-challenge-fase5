@@ -2,11 +2,12 @@
 
 Uso:
     uv run python scripts/cliente_inferencia.py --perfil passos-magicos \
-        [--saida reports/smoke_test_endpoint.json]
+        [--saida reports/smoke_test_endpoint.json] [--registrar-log]
 
 Autentica pelo perfil do Databricks CLI (nenhum token em código ou arquivo) e
 chama POST /serving-endpoints/<endpoint>/invocations, como qualquer sistema
-externo faria. Todos os perfis enviados são sintéticos.
+externo faria. Todos os perfis enviados são sintéticos. Com --registrar-log,
+cada chamada vai para pm_monitor.log_inferencias com origem "cliente" (D18).
 """
 
 from __future__ import annotations
@@ -19,6 +20,8 @@ from pathlib import Path
 
 import requests
 from databricks.sdk import WorkspaceClient
+
+from passos_magicos.log_inferencias import linhas_de_log, registrar_via_sql
 
 PERFIL_VALIDO = {  # sintético; inteiros de propósito para testar a conversão pelo esquema
     "fase": 3, "idade": 12, "anos_no_programa": 2, "escola_publica": 1,
@@ -63,12 +66,19 @@ def main() -> None:
     parser.add_argument("--perfil", default=None)
     parser.add_argument("--endpoint", default="radar-apoio-pedagogico")
     parser.add_argument("--saida", default=None)
+    parser.add_argument("--registrar-log", action="store_true",
+                        help="grava cada chamada em pm_monitor.log_inferencias (origem=cliente)")
+    parser.add_argument("--warehouse", default="Serverless Starter Warehouse",
+                        help="nome do SQL warehouse usado para gravar o log")
     args = parser.parse_args()
 
     w = WorkspaceClient(profile=args.perfil)
     url = f"{w.config.host.rstrip('/')}/serving-endpoints/{args.endpoint}/invocations"
     sessao = requests.Session()
     sessao.headers.update(w.config.authenticate())
+    warehouse_id = None
+    if args.registrar_log:
+        warehouse_id = next(wh.id for wh in w.warehouses.list() if wh.name == args.warehouse)
 
     # aquece o endpoint (scale-to-zero pode estar dormindo) antes de medir latência
     chamar(sessao, url, [PERFIL_VALIDO])
@@ -76,6 +86,10 @@ def main() -> None:
     resultados = []
     for nome, registros, status_esperado in CASOS:
         r = chamar(sessao, url, registros)
+        if warehouse_id:
+            corpo_log = r["resposta"] if isinstance(r["resposta"], dict) else {}
+            registrar_via_sql(w, warehouse_id, linhas_de_log(
+                registros, corpo_log, r["status"], r["latencia_ms"], "cliente", args.endpoint))
         r.update({"caso": nome, "status_esperado": status_esperado,
                   "conforme": r["status"] == status_esperado, "entrada": registros})
         resultados.append(r)

@@ -28,14 +28,14 @@ Limites oficiais do Free Edition relevantes ao projeto
 | MLflow: experimentos | **disponível** | experimento `/Shared/passos-magicos/risco-quartzo-t1` criado pelo CLI (pasta compartilhada para não expor o e-mail do autor no caminho) | não necessário |
 | MLflow: registro no Unity Catalog | **disponível** | API de modelos registrados responde; `mlflow.get_registry_uri()` = `databricks-uc` dentro do job | registro de modelos do workspace |
 | Model Serving (modelo próprio, CPU) | **disponível** | endpoint `radar-apoio-pedagogico` criado com a versão 1 do modelo (Small, scale-to-zero), pronto em 2 minutos; 9 de 9 casos de teste conforme o esperado (`docs/deploy_e_consumo.md`) | não necessário |
-| Databricks Apps | **API disponível**; deploy a testar no M4 | `apps list` responde (nenhum app) | Streamlit local consumindo o endpoint |
+| Databricks Apps | **disponível** | App `radar-apoio-pedagogico` publicado pelo bundle e testado no navegador; no primeiro acesso o Databricks pede o consentimento OAuth do usuário (`docs/deploy_e_consumo.md`) | não necessário |
 | Jobs | **disponível** | `jobs submit` executado; `jobs list` responde | não necessário |
 | SQL warehouse | **disponível** | "Serverless Starter Warehouse", 2X-Small, serverless | não necessário |
 | Secrets | **disponível** | scope `passos-magicos` criado | variáveis de ambiente locais |
 | Asset Bundles | **disponível** | `bundle deploy` construiu o wheel e criou os jobs `pipeline_dados` e `treino_esqueleto`; os dois rodaram com sucesso. Aviso aceito: a raiz em `/Workspace/Shared` é gravável por todos os usuários (o workspace tem um só) | não necessário |
-| Lakehouse Monitoring (data quality) | a testar no M4 | escopo `dataquality` aparece no OAuth do workspace | job próprio de PSI/KS + tabela de métricas |
-| Inference tables / AI Gateway | a testar no M2 | escopos `ai-gateway` e `model-serving` aparecem no OAuth | log próprio em Delta gravado pelo App e pelo cliente |
-| Dashboards AI/BI | a testar no M4 | escopo `dashboards` aparece no OAuth | gráficos no notebook e aba de monitoramento no App |
+| Lakehouse Monitoring (data quality) | não testado | escopo `dataquality` aparece no OAuth do workspace | **em uso:** job próprio de PSI/KS com tabela de métricas e alertas (D20), que também cobre o drift simulado |
+| Inference tables / AI Gateway | **indisponível** | `scripts/ativar_log_endpoint.py`: "Inference table is not currently supported for this endpoint type in this workspace" | **plano B ativo:** App e cliente gravam cada chamada em `pm_monitor.log_inferencias` pelo SQL warehouse; o job de lote grava direto |
+| Dashboards AI/BI | não testado | escopo `dashboards` aparece no OAuth | **em uso:** aba de monitoramento do App, lida das tabelas `pm_monitor` |
 | Clusters clássicos | indisponível (esperado) | `clusters list` vazio; o Free Edition é só serverless | serverless em tudo |
 
 ## Como reproduzir

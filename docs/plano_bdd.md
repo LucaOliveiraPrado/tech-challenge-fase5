@@ -13,7 +13,13 @@ Versão 0.4, 12/12/2026. Status:
   - 12 modelos comparados e teste avaliado uma vez;
   - nenhuma versão aprovada: a B2, com PR-AUC 0,582, reprovou em A2 e A5;
   - endpoint em modo sombra (D16) e gate v3 pré-registrado (D17);
-  - resultados em `docs/avaliacao_e_gate.md` e `docs/model_card.md`.
+  - resultados em `docs/avaliacao_e_gate.md` e `docs/model_card.md`;
+- **M4 concluído (consumo e monitoramento)**:
+  - lote de 2025 em modo sombra;
+  - log de inferências próprio, com lote, App e cliente gravando (D18);
+  - App no Databricks Apps, testado no navegador (D19);
+  - monitoramento com drift real e simulado (D20);
+  - `docs/monitoring_plan.md`.
 
 > Este documento é o contrato de trabalho do projeto. Cada etapa vira uma
 > **Funcionalidade** com cenários Dado/Quando/Então que funcionam como critério

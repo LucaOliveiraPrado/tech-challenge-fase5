@@ -63,6 +63,25 @@ def montar_metadados(nome: str, colunas: list[str], treino: pd.DataFrame, alvo: 
     }
 
 
+def hash_do_pacote() -> str:
+    """SHA-256 do código e das configurações do pacote em execução (rastreia o código exato
+    usado no run, mesmo quando o job roda a partir de um wheel)."""
+    import hashlib
+
+    arquivos = {
+        a.relative_to(PACOTE).as_posix(): a for a in PACOTE.rglob("*")
+        if a.suffix in (".py", ".yaml") and "__pycache__" not in a.parts
+    }
+    config_repo = PACOTE.parents[1] / "config"  # em desenvolvimento a config fica na raiz
+    if not (PACOTE / "config").exists() and config_repo.exists():
+        arquivos.update({f"config/{a.name}": a for a in config_repo.glob("*.yaml")})
+    h = hashlib.sha256()
+    for nome in sorted(arquivos):
+        h.update(nome.encode())
+        h.update(arquivos[nome].read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:16]
+
+
 def git_sha() -> str:
     try:
         return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,

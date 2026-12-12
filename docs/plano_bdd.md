@@ -7,7 +7,13 @@ Versão 0.4, 12/12/2026. Status:
 - F1 concluída; F3 e F4 implementadas e testadas localmente (`docs/transformacoes.md`), faltando levar para tabelas Delta;
 - F10 (gate) congelado na tag `gate-v1`; módulos de avaliação e treino prontos e testados com dados sintéticos;
 - **F0 concluída**: workspace Free Edition criado, CLI autenticado, matriz em `docs/ambiente_databricks.md`;
-- **M2 concluído (esqueleto ponta a ponta)**: pipeline bronze/silver/gold como job do bundle, modelo versão 1 no Unity Catalog, endpoint `radar-apoio-pedagogico` servindo, 9 de 9 casos do cliente conforme (`docs/deploy_e_consumo.md`).
+- **M2 concluído (esqueleto ponta a ponta)**: pipeline bronze/silver/gold como job do bundle, modelo versão 1 no Unity Catalog, endpoint `radar-apoio-pedagogico` servindo, 9 de 9 casos do cliente conforme (`docs/deploy_e_consumo.md`);
+- **M3 concluído (run oficial)**:
+  - gate v2 (D15);
+  - 12 modelos comparados e teste avaliado uma vez;
+  - nenhuma versão aprovada: a B2, com PR-AUC 0,582, reprovou em A2 e A5;
+  - endpoint em modo sombra (D16) e gate v3 pré-registrado (D17);
+  - resultados em `docs/avaliacao_e_gate.md` e `docs/model_card.md`.
 
 > Este documento é o contrato de trabalho do projeto. Cada etapa vira uma
 > **Funcionalidade** com cenários Dado/Quando/Então que funcionam como critério

@@ -9,7 +9,7 @@ Requisitos 7 e 8. Números de `reports/smoke_test_endpoint.json`, gerado por
 |---|---|
 | Endpoint | `radar-apoio-pedagogico` (Databricks Model Serving, CPU, tamanho Small, scale-to-zero) |
 | Modelo servido | `workspace.pm_ml.risco_quartzo_t1`, versão 1 (Unity Catalog) |
-| Etapa | esqueleto ponta a ponta: regressão logística treinada só com o treino; `gate_status = nao_avaliado`; sem alias de produção (D13) |
+| Status | **modo sombra** (D16): é a mesma regressão logística avaliada no run oficial, reprovada no quality gate v2 (A2 e A5). Tem alias `sombra` e nenhum `champion`; o endpoint está marcado como `status = sombra-nao-aprovado-pelo-gate`. Uso só demonstrativo, com previsões registradas para monitoramento |
 | Como foi criado | `scripts/deploy_endpoint.py --versao 1` (SDK do Databricks); ficou pronto em 2 minutos |
 | Como trocar a versão (inclusive rollback) | `scripts/deploy_endpoint.py --versao <n>` ou `--alias champion` |
 
@@ -66,6 +66,6 @@ converte os tipos pelo esquema do modelo.
 
 ## 4. Pendente nas próximas etapas
 
-- Trocar a versão servida pelo champion aprovado no quality gate (run oficial).
-- App de consumo no Databricks Apps, com registro de cada chamada em Delta.
-- Inferência em lote do `pm_gold.lote_producao` (1.062 estudantes de 2025).
+- App de consumo no Databricks Apps, mostrando o status "não aprovada pelo gate" e registrando cada chamada em Delta.
+- Inferência em lote do `pm_gold.lote_producao` (1.062 estudantes de 2025), também em modo sombra.
+- Quando uma versão for aprovada (gate v3, transição 2025→2026), servi-la com `scripts/deploy_endpoint.py --alias champion`.

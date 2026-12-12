@@ -91,6 +91,32 @@ resources:
             dependencies:
               - ./dist/*.whl
 
+    treino_oficial:
+      name: passos-magicos-treino-oficial
+      description: "Run oficial: 12 modelos na validação cruzada, teste fora do tempo avaliado uma vez, quality gate v2, MLflow e aliases no Unity Catalog."
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: treinar_avaliar_promover
+          environment_key: padrao
+          spark_python_task:
+            python_file: ./pipelines/05_treino_oficial.py
+            parameters:
+              - "--catalogo"
+              - "${var.catalogo}"
+              - "--experimento"
+              - "${var.experimento}"
+              - "--modelo"
+              - "${var.modelo}"
+              - "--git-sha"
+              - "${bundle.git.commit}"
+      environments:
+        - environment_key: padrao
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ./dist/*.whl
+              - matplotlib
+
 targets:
   dev:
     default: true

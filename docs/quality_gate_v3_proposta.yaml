@@ -1,0 +1,56 @@
+# Quality gate v3: PROPOSTA PRÉ-REGISTRADA (decisão D17). Não é aplicada a nenhum
+# resultado existente e não é lida pelo código atual (que usa quality_gate.yaml v2).
+#
+# Vale só para a próxima avaliação independente: a transição 2025 -> 2026, quando a
+# base PEDE 2026 existir. O teste 2024 -> 2025 já foi usado no run oficial do gate v2
+# e não pode ser reaproveitado para promover nenhuma versão.
+#
+# Lição do run oficial v2: o threshold de menor custo (FN = 3 x FP) e o recall mínimo
+# de 0,60 (A2) eram incoerentes para este volume de dados. Isso já aparecia no treino
+# (recall fora da amostra de 0,53 no esqueleto) e só foi percebido depois do teste.
+versao: 3
+status: proposta
+registrado_em: "2026-12-12"
+aplica_se_a: "avaliação fora do tempo da transição 2025->2026"
+alvo: alvo_quartzo_t1
+conjunto_de_treino: "transições 2022->2023, 2023->2024 e 2024->2025"
+conjunto_de_avaliacao: "transição 2025->2026, avaliada uma única vez"
+metrica_principal: pr_auc
+
+mudancas_em_relacao_ao_v2:
+  - "threshold: menor custo esperado (FN = 3 x FP) entre os thresholds com recall fora da amostra de pelo menos 0,65 no treino, coerente com o A2"
+  - "pré-checagem obrigatória: A2 e A5 simulados nas previsões fora da amostra do treino; se falharem, o run oficial não é executado e o modelo volta para a modelagem"
+  - "treino com as três transições disponíveis"
+  - "demais critérios, limites e política de promoção iguais ao v2"
+
+politica_threshold:
+  metodo: menor_custo_esperado_com_recall_minimo_fora_da_amostra
+  custo_fn_sobre_fp: 3
+  recall_minimo_fora_da_amostra: 0.65
+  sensibilidade: [1, 2, 3, 5]
+
+pre_checagem_no_treino:
+  criterios: [A2, A5]
+  usa: previsoes_fora_da_amostra_da_validacao_cruzada
+  se_falhar: nao_executar_run_oficial
+
+bootstrap:
+  reamostragens: 1000
+  confianca: 0.95
+  semente: 42
+
+selecao_do_candidato: maior_pr_auc_media_na_validacao_cruzada
+
+criterios_absolutos:
+  A1: {descricao: "PR-AUC de pelo menos 2 vezes a prevalência", metrica: pr_auc_sobre_prevalencia, operador: ">=", limite: 2.0}
+  A2: {descricao: "recall no threshold", metrica: recall_threshold, operador: ">=", limite: 0.60}
+  A3: {descricao: "precisão de pelo menos 1,5 vez a prevalência", metrica: precisao_sobre_prevalencia, operador: ">=", limite: 1.5}
+  A4: {descricao: "Brier skill score positivo", metrica: brier_skill_score, operador: ">", limite: 0.0}
+  A5: {descricao: "menor recall entre segmentos com pelo menos 10 positivos", metrica: menor_recall_segmento, operador: ">=", limite: 0.50}
+  A6: {descricao: "desvio da PR-AUC média entre 5 repetições da validação cruzada", metrica: desvio_pr_auc_repeticoes, operador: "<=", limite: 0.03}
+  A7: {descricao: "testes de contrato aprovados", metrica: contrato_aprovado, operador: "==", limite: true}
+
+criterio_superioridade:
+  S1: {descricao: "ganho de PR-AUC de pelo menos 0,02 sobre o melhor baseline, com IC 95% pareado positivo", metrica: ganho_pr_auc_sobre_melhor_baseline, operador: ">=", limite: 0.02, exige_limite_inferior_ic_positivo: true}
+
+politica_promocao: [candidato_com_superioridade, baseline_logistico, nenhum]

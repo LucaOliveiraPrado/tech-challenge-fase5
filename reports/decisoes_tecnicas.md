@@ -181,3 +181,24 @@ Formato: problema, alternativas, decisão e evidência. Números de
 - **Evidência:**
   - o teste fora do tempo não tinha sido lido por nenhum código quando a mudança foi feita;
   - a única informação usada foi o treino.
+
+## D16. Run oficial: nenhuma versão promovida; endpoint em modo sombra
+
+- **Problema:** no run oficial (`1c6440b21227437c9403eb7ca9601a29`, gate v2), a regressão logística foi a melhor no teste (PR-AUC 0,582), mas reprovou em A2 (recall 0,52 contra 0,60) e A5 (recall nas meninas 0,455 contra 0,50). O candidato Random Forest reprovou em A2, A5 e S1 (ganho de -0,055, com IC todo negativo).
+- **Alternativas:**
+  - mudar os critérios e reavaliar no mesmo teste;
+  - promover por exceção;
+  - manter a reprovação.
+- **Decisão (com aprovação do autor):** manter a reprovação. Nenhum alias `champion`.
+  - A versão 1 é o mesmo modelo da B2 avaliada: mesma versão Delta, threshold 0,223932 e PR-AUC de validação 0,444036, conferidos por `scripts/modo_sombra.py`.
+  - Ela continua no endpoint em modo sombra, com alias `sombra`, tags `gate_status = reprovado` e `modo = sombra`, e o endpoint marcado como `status = sombra-nao-aprovado-pelo-gate`.
+- **Evidência:** `docs/avaliacao_e_gate.md` e `reports/relatorio_oficial.json`. O enunciado pede "justificativa para promover ou rejeitar a versão candidata" e proíbe promover por conveniência.
+
+## D17. Gate v3 pré-registrado para a próxima avaliação independente
+
+- **Problema:** o threshold de menor custo e o recall mínimo do A2 eram incoerentes. Isso já aparecia no treino (recall fora da amostra de 0,53 no esqueleto) e só foi percebido depois do teste.
+- **Decisão:** registrar agora, sem aplicar a nenhum resultado existente, o gate v3 (`docs/quality_gate_v3_proposta.yaml`), válido só para a transição 2025→2026:
+  - threshold de menor custo com recall mínimo de 0,65 fora da amostra;
+  - pré-checagem de A2 e A5 no treino antes do run oficial;
+  - treino com as três transições disponíveis.
+- **Evidência:** o arquivo não é lido pelo código atual; o teste 2024→2025 não será usado para promover nenhuma versão.

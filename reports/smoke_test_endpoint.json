@@ -1,0 +1,397 @@
+{
+  "executado_em": "2026-12-12T13:48:45+00:00",
+  "endpoint": "radar-apoio-pedagogico",
+  "casos": 9,
+  "conformes": 9,
+  "latencia_ms_mediana": 259,
+  "latencia_ms_max": 320,
+  "resultados": [
+    {
+      "status": 200,
+      "latencia_ms": 320,
+      "resposta": {
+        "predictions": [
+          {
+            "probabilidade_risco": 0.2952,
+            "faixa_risco": "alto",
+            "acima_do_limiar": true,
+            "principais_fatores": "ponto de virada (IPV) (6.10) aumenta o risco em 20.9 p.p.; engajamento (IEG) (6.00) aumenta o risco em 10.6 p.p.; desempenho acadêmico (IDA) (5.20) aumenta o risco em 8.6 p.p.",
+            "modelo": "B2_logistica | features v1 | gate v1",
+            "aviso": "Sinal de apoio para planejar acompanhamento pedagógico. Não é diagnóstico nem decisão sobre o estudante e deve ser lido junto com a avaliação da equipe.",
+            "erro": null
+          }
+        ]
+      },
+      "caso": "valido_perfil_intermediario",
+      "status_esperado": 200,
+      "conforme": true,
+      "entrada": [
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 6.4,
+          "pedra": "Ágata",
+          "iaa": 8.0,
+          "ieg": 6.0,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ida": 5.2,
+          "ipv": 6.1,
+          "ian": 5,
+          "mat": 5.0,
+          "por": 5.5,
+          "defasagem": -1,
+          "inde_ano_anterior": 6.9,
+          "pedra_ano_anterior": "Ágata"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "latencia_ms": 320,
+      "resposta": {
+        "predictions": [
+          {
+            "probabilidade_risco": 0.8329,
+            "faixa_risco": "alto",
+            "acima_do_limiar": true,
+            "principais_fatores": "ponto de virada (IPV) (5.00) aumenta o risco em 53.0 p.p.; desempenho acadêmico (IDA) (3.20) aumenta o risco em 18.9 p.p.; engajamento (IEG) (4.00) aumenta o risco em 18.4 p.p.",
+            "modelo": "B2_logistica | features v1 | gate v1",
+            "aviso": "Sinal de apoio para planejar acompanhamento pedagógico. Não é diagnóstico nem decisão sobre o estudante e deve ser lido junto com a avaliação da equipe.",
+            "erro": null
+          }
+        ]
+      },
+      "caso": "valido_perfil_risco_alto",
+      "status_esperado": 200,
+      "conforme": true,
+      "entrada": [
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 5.1,
+          "pedra": "Quartzo",
+          "iaa": 8.0,
+          "ieg": 4.0,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ida": 3.2,
+          "ipv": 5.0,
+          "ian": 2.5,
+          "mat": 3.0,
+          "por": 3.5,
+          "defasagem": -3,
+          "inde_ano_anterior": 5.8,
+          "pedra_ano_anterior": "Quartzo"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "latencia_ms": 251,
+      "resposta": {
+        "predictions": [
+          {
+            "probabilidade_risco": 0.0073,
+            "faixa_risco": "baixo",
+            "acima_do_limiar": false,
+            "principais_fatores": "nenhum fator se destaca em relação ao perfil típico",
+            "modelo": "B2_logistica | features v1 | gate v1",
+            "aviso": "Sinal de apoio para planejar acompanhamento pedagógico. Não é diagnóstico nem decisão sobre o estudante e deve ser lido junto com a avaliação da equipe.",
+            "erro": null
+          }
+        ]
+      },
+      "caso": "valido_perfil_risco_baixo",
+      "status_esperado": 200,
+      "conforme": true,
+      "entrada": [
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 8.7,
+          "pedra": "Topázio",
+          "iaa": 8.0,
+          "ieg": 9.5,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ida": 8.9,
+          "ipv": 8.6,
+          "ian": 10,
+          "mat": 9.0,
+          "por": 8.8,
+          "defasagem": 0,
+          "inde_ano_anterior": 8.4,
+          "pedra_ano_anterior": "Topázio"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "latencia_ms": 230,
+      "resposta": {
+        "predictions": [
+          {
+            "probabilidade_risco": null,
+            "faixa_risco": null,
+            "acima_do_limiar": null,
+            "principais_fatores": null,
+            "modelo": "B2_logistica | features v1 | gate v1",
+            "aviso": "Sinal de apoio para planejar acompanhamento pedagógico. Não é diagnóstico nem decisão sobre o estudante e deve ser lido junto com a avaliação da equipe.",
+            "erro": "ida: 15 fora da faixa 0 a 10"
+          }
+        ]
+      },
+      "caso": "invalido_fora_da_faixa",
+      "status_esperado": 200,
+      "conforme": true,
+      "entrada": [
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 6.4,
+          "pedra": "Ágata",
+          "iaa": 8.0,
+          "ieg": 6.0,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ida": 15,
+          "ipv": 6.1,
+          "ian": 5,
+          "mat": 5.0,
+          "por": 5.5,
+          "defasagem": -1,
+          "inde_ano_anterior": 6.9,
+          "pedra_ano_anterior": "Ágata"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "latencia_ms": 215,
+      "resposta": {
+        "predictions": [
+          {
+            "probabilidade_risco": null,
+            "faixa_risco": null,
+            "acima_do_limiar": null,
+            "principais_fatores": null,
+            "modelo": "B2_logistica | features v1 | gate v1",
+            "aviso": "Sinal de apoio para planejar acompanhamento pedagógico. Não é diagnóstico nem decisão sobre o estudante e deve ser lido junto com a avaliação da equipe.",
+            "erro": "pedra: 'Diamante' não é uma Pedra válida"
+          }
+        ]
+      },
+      "caso": "invalido_pedra_inexistente",
+      "status_esperado": 200,
+      "conforme": true,
+      "entrada": [
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 6.4,
+          "pedra": "Diamante",
+          "iaa": 8.0,
+          "ieg": 6.0,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ida": 5.2,
+          "ipv": 6.1,
+          "ian": 5,
+          "mat": 5.0,
+          "por": 5.5,
+          "defasagem": -1,
+          "inde_ano_anterior": 6.9,
+          "pedra_ano_anterior": "Ágata"
+        }
+      ]
+    },
+    {
+      "status": 400,
+      "latencia_ms": 213,
+      "resposta": {
+        "error_code": "BAD_REQUEST",
+        "message": "Invalid input. Data is not compatible with model signature. Failed to convert column ida to type 'float64'. Error: 'could not convert string to float: 'abc''"
+      },
+      "caso": "invalido_texto_em_campo_numerico",
+      "status_esperado": 400,
+      "conforme": true,
+      "entrada": [
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 6.4,
+          "pedra": "Ágata",
+          "iaa": 8.0,
+          "ieg": 6.0,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ida": "abc",
+          "ipv": 6.1,
+          "ian": 5,
+          "mat": 5.0,
+          "por": 5.5,
+          "defasagem": -1,
+          "inde_ano_anterior": 6.9,
+          "pedra_ano_anterior": "Ágata"
+        }
+      ]
+    },
+    {
+      "status": 400,
+      "latencia_ms": 176,
+      "resposta": {
+        "error_code": "BAD_REQUEST",
+        "message": "Failed to enforce schema of data '   fase  idade  ...  inde_ano_anterior  pedra_ano_anterior\n0   3.0   12.0  ...                6.9               Ágata\n\n[1 rows x 17 columns]' with schema '['fase': double (required), 'idade': double (required), 'anos_no_programa': double (required), 'escola_publica': double (optional), 'inde': double (required), 'pedra': string (required), 'iaa': double (required), 'ieg': double (required), 'ips': double (required), 'ipp': double (optional), 'ida': double (required), 'ipv': double (required), 'ian': double (required), 'mat': double (optional), 'por': double (optional), 'ing': double (optional), 'defasagem': double (required), 'inde_ano_anterior': double (optional), 'pedra_ano_anterior': string (optional)]'. Error: Model is missing inputs ['ida']."
+      },
+      "caso": "invalido_obrigatorio_ausente",
+      "status_esperado": 400,
+      "conforme": true,
+      "entrada": [
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 6.4,
+          "pedra": "Ágata",
+          "iaa": 8.0,
+          "ieg": 6.0,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ipv": 6.1,
+          "ian": 5,
+          "mat": 5.0,
+          "por": 5.5,
+          "defasagem": -1,
+          "inde_ano_anterior": 6.9,
+          "pedra_ano_anterior": "Ágata"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "latencia_ms": 259,
+      "resposta": {
+        "predictions": [
+          {
+            "probabilidade_risco": 0.2952,
+            "faixa_risco": "alto",
+            "acima_do_limiar": true,
+            "principais_fatores": "ponto de virada (IPV) (6.10) aumenta o risco em 20.9 p.p.; engajamento (IEG) (6.00) aumenta o risco em 10.6 p.p.; desempenho acadêmico (IDA) (5.20) aumenta o risco em 8.6 p.p.",
+            "modelo": "B2_logistica | features v1 | gate v1",
+            "aviso": "Sinal de apoio para planejar acompanhamento pedagógico. Não é diagnóstico nem decisão sobre o estudante e deve ser lido junto com a avaliação da equipe.",
+            "erro": null
+          },
+          {
+            "probabilidade_risco": null,
+            "faixa_risco": null,
+            "acima_do_limiar": null,
+            "principais_fatores": null,
+            "modelo": "B2_logistica | features v1 | gate v1",
+            "aviso": "Sinal de apoio para planejar acompanhamento pedagógico. Não é diagnóstico nem decisão sobre o estudante e deve ser lido junto com a avaliação da equipe.",
+            "erro": "ida: 15 fora da faixa 0 a 10"
+          },
+          {
+            "probabilidade_risco": 0.8329,
+            "faixa_risco": "alto",
+            "acima_do_limiar": true,
+            "principais_fatores": "ponto de virada (IPV) (5.00) aumenta o risco em 53.0 p.p.; desempenho acadêmico (IDA) (3.20) aumenta o risco em 18.9 p.p.; engajamento (IEG) (4.00) aumenta o risco em 18.4 p.p.",
+            "modelo": "B2_logistica | features v1 | gate v1",
+            "aviso": "Sinal de apoio para planejar acompanhamento pedagógico. Não é diagnóstico nem decisão sobre o estudante e deve ser lido junto com a avaliação da equipe.",
+            "erro": null
+          }
+        ]
+      },
+      "caso": "lote_misto",
+      "status_esperado": 200,
+      "conforme": true,
+      "entrada": [
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 6.4,
+          "pedra": "Ágata",
+          "iaa": 8.0,
+          "ieg": 6.0,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ida": 5.2,
+          "ipv": 6.1,
+          "ian": 5,
+          "mat": 5.0,
+          "por": 5.5,
+          "defasagem": -1,
+          "inde_ano_anterior": 6.9,
+          "pedra_ano_anterior": "Ágata"
+        },
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 6.4,
+          "pedra": "Ágata",
+          "iaa": 8.0,
+          "ieg": 6.0,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ida": 15,
+          "ipv": 6.1,
+          "ian": 5,
+          "mat": 5.0,
+          "por": 5.5,
+          "defasagem": -1,
+          "inde_ano_anterior": 6.9,
+          "pedra_ano_anterior": "Ágata"
+        },
+        {
+          "fase": 3,
+          "idade": 12,
+          "anos_no_programa": 2,
+          "escola_publica": 1,
+          "inde": 5.1,
+          "pedra": "Quartzo",
+          "iaa": 8.0,
+          "ieg": 4.0,
+          "ips": 6.5,
+          "ipp": 6.8,
+          "ida": 3.2,
+          "ipv": 5.0,
+          "ian": 2.5,
+          "mat": 3.0,
+          "por": 3.5,
+          "defasagem": -3,
+          "inde_ano_anterior": 5.8,
+          "pedra_ano_anterior": "Quartzo"
+        }
+      ]
+    },
+    {
+      "status": 400,
+      "latencia_ms": 212,
+      "resposta": {
+        "error_code": "BAD_REQUEST",
+        "message": "Failed to enforce schema of data 'Empty DataFrame\nColumns: []\nIndex: []' with schema '['fase': double (required), 'idade': double (required), 'anos_no_programa': double (required), 'escola_publica': double (optional), 'inde': double (required), 'pedra': string (required), 'iaa': double (required), 'ieg': double (required), 'ips': double (required), 'ipp': double (optional), 'ida': double (required), 'ipv': double (required), 'ian': double (required), 'mat': double (optional), 'por': double (optional), 'ing': double (optional), 'defasagem': double (required), 'inde_ano_anterior': double (optional), 'pedra_ano_anterior': string (optional)]'. Error: Model is missing inputs ['fase', 'idade', 'anos_no_programa', 'inde', 'pedra', 'iaa', 'ieg', 'ips', 'ida', 'ipv', 'ian', 'defasagem']."
+      },
+      "caso": "requisicao_vazia",
+      "status_esperado": 400,
+      "conforme": true,
+      "entrada": []
+    }
+  ]
+}

@@ -27,12 +27,12 @@ Limites oficiais do Free Edition relevantes ao projeto
 | Ambiente serverless versão 4 | **disponível** | Python 3.12.3 (Linux aarch64), scikit-learn 1.6.1, pandas 2.2.3, numpy 2.1.3, pyarrow 19.0.1, PySpark 4.0.0, MLflow 2.22.0; `shap` ausente (instalável pelo PyPI) | versões locais travadas nas mesmas (D10) |
 | MLflow: experimentos | **disponível** | experimento `/Shared/passos-magicos/risco-quartzo-t1` criado pelo CLI (pasta compartilhada para não expor o e-mail do autor no caminho) | não necessário |
 | MLflow: registro no Unity Catalog | **disponível** | API de modelos registrados responde; `mlflow.get_registry_uri()` = `databricks-uc` dentro do job | registro de modelos do workspace |
-| Model Serving | **API disponível**; endpoint próprio a testar no esqueleto ponta a ponta (M2) | `serving-endpoints list` lista os endpoints de modelos fundacionais da Databricks | API FastAPI local carregando o modelo do registro + job em lote, declarado no README sem alegar endpoint |
+| Model Serving (modelo próprio, CPU) | **disponível** | endpoint `radar-apoio-pedagogico` criado com a versão 1 do modelo (Small, scale-to-zero), pronto em 2 minutos; 9 de 9 casos de teste conforme o esperado (`docs/deploy_e_consumo.md`) | não necessário |
 | Databricks Apps | **API disponível**; deploy a testar no M4 | `apps list` responde (nenhum app) | Streamlit local consumindo o endpoint |
 | Jobs | **disponível** | `jobs submit` executado; `jobs list` responde | não necessário |
 | SQL warehouse | **disponível** | "Serverless Starter Warehouse", 2X-Small, serverless | não necessário |
 | Secrets | **disponível** | scope `passos-magicos` criado | variáveis de ambiente locais |
-| Asset Bundles | a testar no M5 | CLI v1.30.0 tem `bundle` | importação de notebooks + jobs pelo SDK |
+| Asset Bundles | **disponível** | `bundle deploy` construiu o wheel e criou os jobs `pipeline_dados` e `treino_esqueleto`; os dois rodaram com sucesso. Aviso aceito: a raiz em `/Workspace/Shared` é gravável por todos os usuários (o workspace tem um só) | não necessário |
 | Lakehouse Monitoring (data quality) | a testar no M4 | escopo `dataquality` aparece no OAuth do workspace | job próprio de PSI/KS + tabela de métricas |
 | Inference tables / AI Gateway | a testar no M2 | escopos `ai-gateway` e `model-serving` aparecem no OAuth | log próprio em Delta gravado pelo App e pelo cliente |
 | Dashboards AI/BI | a testar no M4 | escopo `dashboards` aparece no OAuth | gráficos no notebook e aba de monitoramento no App |

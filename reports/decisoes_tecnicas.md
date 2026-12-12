@@ -119,3 +119,46 @@ Formato: problema, alternativas, decisão e evidência. Números de
 - **Evidência:**
   - job `f0-teste-capacidades` (`docs/ambiente_databricks.md`);
   - depois da troca, `reports/analise_alvo.json` e `reports/qualidade_dados.json` foram regenerados idênticos, byte a byte, e os 54 testes passam.
+
+## D11. Contrato de entrada legível, validado em duas camadas
+
+- **Problema:** outro sistema precisa enviar dados de um estudante e receber uma resposta interpretável, com tratamento claro de entrada inválida.
+- **Alternativas:**
+  - expor as 21 features internas;
+  - expor um contrato em termos da ONG (fase, Pedra como texto, indicadores) e calcular as features no próprio modelo.
+- **Decisão:** contrato com 19 campos (`CONTRATO_ENTRADA` em `predict.py`), 12 obrigatórios. A validação acontece em duas camadas:
+  - a assinatura do MLflow barra tipo errado ou campo obrigatório ausente (HTTP 400);
+  - o wrapper valida faixas e domínios e devolve erro por registro (HTTP 200), sem derrubar o resto do lote.
+
+  As features são calculadas pela mesma lógica do treino.
+- **Evidência:** 16 testes em `tests/test_predict.py`. Um deles prova que as features calculadas pelo contrato são idênticas às do pipeline de treino.
+
+## D12. Explicação por substituição pelo perfil típico, sem dependência extra no serving
+
+- **Problema:** cada previsão precisa dizer o que pesou, para a equipe não receber só um número.
+- **Alternativas:**
+  - SHAP (não vem no ambiente serverless e pesa no endpoint);
+  - coeficientes (só servem para modelo linear);
+  - substituição de cada feature pela mediana do treino.
+- **Decisão:** substituição pela mediana, agnóstica ao modelo. O efeito de cada feature é quanto a probabilidade cai quando ela volta ao valor típico. O endpoint devolve os 3 maiores efeitos, descritos como associações do modelo, não como causas.
+- **Evidência:** `fatores_que_aumentam_risco` em `predict.py`; a referência é a mediana do treino, gravada nos metadados do modelo.
+
+## D13. Esqueleto ponta a ponta antes da modelagem completa, sem tocar no teste
+
+- **Problema:** deploy e consumo valem 25% e dependem de recursos do Free Edition que só se confirmam na prática.
+- **Decisão:** antes da comparação de modelos, publicar a regressão logística treinada só com o treino. Isso inclui registro no Unity Catalog (versão 1, `gate_status = nao_avaliado`, sem alias de produção), endpoint de serving e cliente.
+- **Evidência:**
+  - o teste fora do tempo não é lido no modo `esqueleto` de `pipelines/04_treinar.py`;
+  - o run registra a tag `teste_fora_do_tempo_avaliado = nao`.
+
+## D14. Pipeline como Asset Bundle com scripts Python e pacote wheel
+
+- **Problema:** reproduzir o pipeline sem passos manuais na interface.
+- **Alternativas:**
+  - notebooks rodados à mão;
+  - jobs criados pela interface;
+  - Asset Bundle versionado.
+- **Decisão:** `databricks.yml` declara os jobs `pipeline_dados` (bronze → silver → gold) e `treino_esqueleto`.
+  - As tarefas são scripts em `pipelines/` que importam o pacote do projeto, empacotado como wheel no próprio deploy.
+  - A raiz do bundle fica em `/Workspace/Shared/passos-magicos` para não expor o e-mail do autor nos caminhos. O workspace Free Edition tem um único usuário.
+- **Evidência:** `bundle deploy` criou os 2 jobs. O `pipeline_dados` rodou em 149 s com os mesmos números do processamento local (4.092 linhas na silver, 1.980 pares, 123 e 100 positivos).

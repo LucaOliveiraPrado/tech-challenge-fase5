@@ -1,0 +1,96 @@
+# Databricks Asset Bundle: o pipeline inteiro declarado como código (F15).
+#
+#   databricks bundle deploy -p <perfil>
+#   databricks bundle run pipeline_dados -p <perfil>
+#   databricks bundle run treino_esqueleto -p <perfil>
+#
+# O endereço do workspace vem do perfil do CLI (nada de host ou token no repositório).
+bundle:
+  name: passos-magicos-mlops
+
+variables:
+  catalogo:
+    description: Catálogo do Unity Catalog com os schemas pm_*
+    default: workspace
+  arquivo_base:
+    description: Arquivo original da base PEDE no volume raw
+    default: "/Volumes/workspace/pm_bronze/raw/BASE DE DADOS PEDE - DATATHON.xlsx"
+  experimento:
+    description: Experimento MLflow oficial
+    default: /Shared/passos-magicos/risco-quartzo-t1
+  modelo:
+    description: Modelo registrado no Unity Catalog
+    default: workspace.pm_ml.risco_quartzo_t1
+
+artifacts:
+  pacote:
+    type: whl
+    build: uv build --wheel
+    path: .
+
+workspace:
+  # Pasta compartilhada: o caminho não expõe o e-mail do autor.
+  root_path: /Workspace/Shared/passos-magicos/bundle/${bundle.target}
+
+resources:
+  jobs:
+    pipeline_dados:
+      name: passos-magicos-pipeline-dados
+      description: "Bronze (abas originais), silver (harmonização e qualidade) e gold (features t, alvo t+1 e lote de produção)."
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: bronze
+          environment_key: padrao
+          spark_python_task:
+            python_file: ./pipelines/01_bronze.py
+            parameters: ["--catalogo", "${var.catalogo}", "--arquivo", "${var.arquivo_base}"]
+        - task_key: silver
+          depends_on: [{task_key: bronze}]
+          environment_key: padrao
+          spark_python_task:
+            python_file: ./pipelines/02_silver.py
+            parameters: ["--catalogo", "${var.catalogo}"]
+        - task_key: gold
+          depends_on: [{task_key: silver}]
+          environment_key: padrao
+          spark_python_task:
+            python_file: ./pipelines/03_gold.py
+            parameters: ["--catalogo", "${var.catalogo}"]
+      environments:
+        - environment_key: padrao
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ./dist/*.whl
+              - openpyxl==3.1.5
+
+    treino_esqueleto:
+      name: passos-magicos-treino-esqueleto
+      description: "Esqueleto ponta a ponta: regressão logística no treino, registro no MLflow e no Unity Catalog, sem usar o teste."
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: treinar
+          environment_key: padrao
+          spark_python_task:
+            python_file: ./pipelines/04_treinar.py
+            parameters:
+              - "--catalogo"
+              - "${var.catalogo}"
+              - "--modo"
+              - "esqueleto"
+              - "--experimento"
+              - "${var.experimento}"
+              - "--modelo"
+              - "${var.modelo}"
+              - "--git-sha"
+              - "${bundle.git.commit}"
+      environments:
+        - environment_key: padrao
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ./dist/*.whl
+
+targets:
+  dev:
+    default: true

@@ -12,8 +12,9 @@ from pathlib import Path
 
 import yaml
 
-RAIZ = Path(__file__).resolve().parents[2]
-GATE_PADRAO = RAIZ / "config" / "quality_gate.yaml"
+from passos_magicos.features import caminho_config
+
+GATE_PADRAO = caminho_config("quality_gate.yaml")
 
 OPERADORES = {
     ">=": operator.ge,

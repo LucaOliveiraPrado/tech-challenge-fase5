@@ -30,6 +30,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/passos_magicos"]
 
+# Os contratos de features e do gate viajam dentro do pacote para o Databricks.
+[tool.hatch.build.targets.wheel.force-include]
+"config" = "passos_magicos/config"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

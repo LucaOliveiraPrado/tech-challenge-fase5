@@ -61,8 +61,15 @@ def normalizar_texto(valor: object) -> str | None:
     return texto or None
 
 
+def nome_coluna_bronze(coluna: object) -> str:
+    """Nome aceito pelo Delta: 'Instituição de ensino' -> 'instituicao_de_ensino'."""
+    texto = normalizar_texto(coluna) or "coluna"
+    return re.sub(r"[^a-z0-9]+", "_", texto).strip("_")
+
+
 def _mapa_colunas(df: pd.DataFrame) -> dict[str, str]:
-    return {normalizar_texto(c): c for c in df.columns}
+    # Aceita os nomes originais da planilha e os nomes da camada bronze (com "_").
+    return {normalizar_texto(str(c).replace("_", " ")): c for c in df.columns}
 
 
 def _coluna(df: pd.DataFrame, *candidatos: str) -> pd.Series:
@@ -128,6 +135,8 @@ def fase_equivalente(fase: int | None, ano: int) -> int | None:
 
 def idade_corrigida(valor: object) -> float:
     """Na aba 2023 algumas idades foram gravadas como data do Excel (1900-01-08 = 8)."""
+    if isinstance(valor, str) and valor.startswith("1900-"):  # mesma data, vinda da bronze
+        valor = pd.Timestamp(valor)
     if isinstance(valor, (datetime, pd.Timestamp)):
         return float((pd.Timestamp(valor) - pd.Timestamp("1899-12-31")).days)
     return pd.to_numeric(valor, errors="coerce")
@@ -196,6 +205,30 @@ def harmonizar_ano(df: pd.DataFrame, ano: int) -> pd.DataFrame:
 
 def carregar_abas(caminho: str | Path) -> dict[int, pd.DataFrame]:
     return {ano: pd.read_excel(caminho, sheet_name=f"PEDE{ano}") for ano in ANOS}
+
+
+# Na bronze já não entram nomes de pessoas (minimização na ingestão).
+PADROES_FORA_DA_BRONZE = (r"^nome", r"^avaliador")
+
+
+def aba_para_bronze(df: pd.DataFrame) -> pd.DataFrame:
+    """Cópia fiel da aba como texto, com nomes de coluna aceitos pelo Delta.
+
+    Valores ausentes viram None; colunas com nomes de pessoas são descartadas.
+    """
+    manter = [
+        c for c in df.columns
+        if not any(re.search(p, normalizar_texto(c) or "") for p in PADROES_FORA_DA_BRONZE)
+    ]
+    saida = pd.DataFrame(index=df.index)
+    usados: set[str] = set()
+    for coluna in manter:
+        nome = nome_coluna_bronze(coluna)
+        while nome in usados:
+            nome += "_dup"
+        usados.add(nome)
+        saida[nome] = [None if pd.isna(v) else str(v) for v in df[coluna]]
+    return saida.reset_index(drop=True)
 
 
 def harmonizar(abas: dict[int, pd.DataFrame]) -> pd.DataFrame:

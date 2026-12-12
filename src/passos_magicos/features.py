@@ -21,8 +21,17 @@ from sklearn.preprocessing import StandardScaler
 
 from passos_magicos.data import PEDRA_ORDINAL
 
-RAIZ = Path(__file__).resolve().parents[2]
-CONFIG_PADRAO = RAIZ / "config" / "features.yaml"
+
+def caminho_config(nome: str) -> Path:
+    """config/ dentro do pacote instalado (wheel) ou na raiz do repositório (desenvolvimento)."""
+    aqui = Path(__file__).resolve()
+    for base in (aqui.parent / "config", aqui.parents[2] / "config"):
+        if (base / nome).exists():
+            return base / nome
+    raise FileNotFoundError(f"config/{nome} não encontrado")
+
+
+CONFIG_PADRAO = caminho_config("features.yaml")
 FASE_MAX_ESCOLAR = 7
 SEMENTE = 42
 

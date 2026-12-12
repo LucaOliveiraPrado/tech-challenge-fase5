@@ -130,9 +130,9 @@ def validar_cruzado(nome: str, modelo: BaseEstimator, treino: pd.DataFrame,
         m = clone(modelo).fit(X.iloc[idx_tr], y[idx_tr])
         oof[idx_va] = m.predict_proba(X.iloc[idx_va])[:, 1]
         por_fold.append(float(average_precision_score(y[idx_va], oof[idx_va])))
+    estimador = modelo.steps[-1][1] if isinstance(modelo, Pipeline) else modelo
     return ResultadoCV(nome=nome, oof=oof, pr_auc_folds=por_fold,
-                       params={k: str(v) for k, v in modelo.get_params(deep=False).items()
-                               if k != "steps"})
+                       params={k: str(v) for k, v in estimador.get_params(deep=False).items()})
 
 
 def avaliar_no_teste(modelo_ajustado, teste: pd.DataFrame, cfg: ConfigFeatures,

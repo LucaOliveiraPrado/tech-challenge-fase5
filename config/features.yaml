@@ -1,0 +1,54 @@
+# Contrato de features do modelo (F4). Versionado: qualquer mudança sobe "versao".
+# Regra: só entra o que está disponível no fechamento do PEDE do ano t.
+# Classificação completa de cada coluna em docs/auditoria_vazamento.md.
+versao: 1
+alvo: alvo_quartzo_t1
+grupo: ra_t
+transicao_teste: "2024->2025"
+
+numericas:
+  - iaa
+  - ieg
+  - ips
+  - ipp
+  - ida
+  - ipv
+  - ian
+  - inde
+  - pedra_ord
+  - mat
+  - por
+  - ing
+  - defasagem
+  - fase_equiv
+  - idade
+  - anos_no_programa
+  - inde_ano_anterior
+  - pedra_ano_anterior_ord
+  - delta_inde
+
+binarias:
+  - escola_publica
+  - tem_historico
+
+# Colunas que nunca podem virar feature (expressões regulares sobre o nome).
+proibidas:
+  - "_t1$"
+  - "^ra"
+  - "nome"
+  - "genero"
+  - "data_nasc"
+  - "avaliador"
+  - "escola$"
+  - "ponto_virada"
+  - "^ano$"
+  - "^ano_t$"
+  - "transicao"
+  - "n_avaliacoes"
+  - "alvo"
+
+# Usadas só para auditoria de desempenho por segmento, nunca como entrada.
+auditoria:
+  - genero
+  - instituicao
+  - fase_equiv

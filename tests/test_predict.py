@@ -122,6 +122,28 @@ def test_assinatura_marca_obrigatorios():
     assert entradas["pedra"].type.name == "string"
 
 
+def test_verificacao_do_contrato_aprova_modelo_correto(modelo_e_metadados):
+    from passos_magicos.predict import verificar_contrato
+
+    modelo, meta = modelo_e_metadados
+    resultado = verificar_contrato(modelo, meta, registro_valido())
+    assert resultado["aprovado"], resultado["checagens"]
+    assert len(resultado["checagens"]) == 8
+
+
+def test_verificacao_do_contrato_reprova_modelo_quebrado(modelo_e_metadados):
+    from passos_magicos.predict import verificar_contrato
+
+    class Quebrado:
+        def predict_proba(self, X):
+            return np.c_[np.zeros(len(X)), np.full(len(X), 1.7)]  # probabilidade impossível
+
+    _, meta = modelo_e_metadados
+    resultado = verificar_contrato(Quebrado(), meta, registro_valido())
+    assert not resultado["aprovado"]
+    assert not resultado["checagens"]["valido_tem_probabilidade_entre_0_e_1"]
+
+
 def test_referencia_das_explicacoes_vem_do_treino(modelo_e_metadados):
     _, meta = modelo_e_metadados
     assert set(meta["referencia"]) == set(meta["colunas"])

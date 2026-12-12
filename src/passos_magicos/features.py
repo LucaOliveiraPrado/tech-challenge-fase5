@@ -135,9 +135,10 @@ def separar_treino_teste(
     return base[~teste].reset_index(drop=True), base[teste].reset_index(drop=True)
 
 
-def folds_agrupados(treino: pd.DataFrame, cfg: ConfigFeatures, n_folds: int = 5):
+def folds_agrupados(treino: pd.DataFrame, cfg: ConfigFeatures, n_folds: int = 5,
+                    semente: int = SEMENTE):
     """Folds estratificados pelo alvo e agrupados por estudante."""
-    cv = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=SEMENTE)
+    cv = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=semente)
     return list(cv.split(treino[cfg.colunas], treino[cfg.alvo], groups=treino[cfg.grupo]))
 
 

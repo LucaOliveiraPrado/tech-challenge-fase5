@@ -135,6 +135,19 @@ def validar_cruzado(nome: str, modelo: BaseEstimator, treino: pd.DataFrame,
                        params={k: str(v) for k, v in estimador.get_params(deep=False).items()})
 
 
+def estabilidade_repeticoes(modelo: BaseEstimator, treino: pd.DataFrame, cfg: ConfigFeatures,
+                            sementes: list[int]) -> dict:
+    """Critério A6 (gate v2): quanto a PR-AUC média da validação cruzada muda com o sorteio
+    dos folds. Cada repetição re-treina o modelo em folds agrupados com outra semente."""
+    medias = []
+    for semente in sementes:
+        r = validar_cruzado("repeticao", modelo, treino, cfg,
+                            folds_agrupados(treino, cfg, semente=semente))
+        medias.append(r.pr_auc_media)
+    return {"sementes": list(sementes), "pr_auc_media_por_repeticao": medias,
+            "desvio": float(np.std(medias, ddof=1))}
+
+
 def avaliar_no_teste(modelo_ajustado, teste: pd.DataFrame, cfg: ConfigFeatures,
                      threshold: float) -> dict:
     y = teste[cfg.alvo].to_numpy()
@@ -157,8 +170,13 @@ def avaliar_no_teste(modelo_ajustado, teste: pd.DataFrame, cfg: ConfigFeatures,
 
 
 def treinar_e_avaliar(base: pd.DataFrame, cfg: ConfigFeatures, gate: dict,
-                      contrato_aprovado: bool, candidatos: dict | None = None) -> dict:
-    """Executa o protocolo completo e devolve tudo que o registro e o gate precisam."""
+                      contrato_aprovado: bool = True, candidatos: dict | None = None,
+                      verificar_contrato=None) -> dict:
+    """Executa o protocolo completo e devolve tudo que o registro e o gate precisam.
+
+    `verificar_contrato(modelo_ajustado, threshold, treino) -> bool`, se informado,
+    substitui `contrato_aprovado` e é chamado para o candidato e para o B2.
+    """
     treino, teste = separar_treino_teste(base, cfg)
     folds = folds_agrupados(treino, cfg)
     y_treino = treino[cfg.alvo].to_numpy()
@@ -194,11 +212,23 @@ def treinar_e_avaliar(base: pd.DataFrame, cfg: ConfigFeatures, gate: dict,
         avaliados[melhor_ref]["teste"]["probabilidades"], n=boot["reamostragens"],
         confianca=boot["confianca"], semente=boot["semente"],
     )
+    sementes = gate["criterios_absolutos"]["A6"].get("sementes", [0, 1, 2, 3, 4])
+    todos = {**bases, **cands}
+    estabilidade = {n: estabilidade_repeticoes(todos[n], treino, cfg, sementes)
+                    for n in (nome_candidato, "B2_logistica")}
+    contrato = {}
+    for n in (nome_candidato, "B2_logistica"):
+        if verificar_contrato is None:
+            contrato[n] = contrato_aprovado
+        else:
+            contrato[n] = bool(verificar_contrato(avaliados[n]["modelo"],
+                                                  avaliados[n]["threshold"]["threshold"], treino))
     met_candidato = ev.metricas_para_gate(avaliados[nome_candidato]["teste"],
-                                          cv[nome_candidato].pr_auc_desvio,
-                                          contrato_aprovado, ganho)
+                                          estabilidade[nome_candidato]["desvio"],
+                                          contrato[nome_candidato], ganho)
     met_logistico = ev.metricas_para_gate(avaliados["B2_logistica"]["teste"],
-                                          cv["B2_logistica"].pr_auc_desvio, contrato_aprovado)
+                                          estabilidade["B2_logistica"]["desvio"],
+                                          contrato["B2_logistica"])
     decisao = decidir_promocao(met_candidato, met_logistico, gate)
     return {
         "treino_linhas": int(len(treino)),
@@ -207,6 +237,8 @@ def treinar_e_avaliar(base: pd.DataFrame, cfg: ConfigFeatures, gate: dict,
         "candidato": nome_candidato,
         "melhor_referencia": melhor_ref,
         "ganho_sobre_referencia": ganho,
+        "estabilidade": estabilidade,
+        "contrato": contrato,
         "avaliados": avaliados,
         "metricas_gate": {"candidato": met_candidato, "baseline_logistico": met_logistico},
         "decisao_gate": decisao,

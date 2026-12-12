@@ -162,3 +162,22 @@ Formato: problema, alternativas, decisão e evidência. Números de
   - As tarefas são scripts em `pipelines/` que importam o pacote do projeto, empacotado como wheel no próprio deploy.
   - A raiz do bundle fica em `/Workspace/Shared/passos-magicos` para não expor o e-mail do autor nos caminhos. O workspace Free Edition tem um único usuário.
 - **Evidência:** `bundle deploy` criou os 2 jobs. O `pipeline_dados` rodou em 149 s com os mesmos números do processamento local (4.092 linhas na silver, 1.980 pares, 123 e 100 positivos).
+
+## D15. Gate v2: o critério de estabilidade passa a medir o modelo, não o sorteio dos folds
+
+- **Problema:** no esqueleto (só treino), a regressão logística teve desvio de PR-AUC entre folds de 0,131, acima do limite de 0,08 do A6 do gate v1. Foi preciso saber se isso era instabilidade do modelo ou ruído da avaliação.
+- **Medição, só com o treino** (`scripts/analise_ruido_folds.py` → `reports/ruido_folds.json`):
+  - mantendo fixas as previsões fora da amostra e sorteando 200 vezes os 5 folds, o desvio entre folds fica em 0,095 na mediana (p10 0,054; p90 0,138), sem nenhuma variação de modelo;
+  - só 36,5% dos sorteios passariam no limite de 0,08;
+  - com cerca de 25 positivos por fold, o A6 v1 media a sorte do sorteio;
+  - o ruído da PR-AUC média dos 5 folds é de 0,011.
+- **Alternativas:**
+  - manter o v1, com nenhum modelo promovido por acaso e sem versão validada para a entrega;
+  - aumentar o limite do mesmo critério;
+  - medir a estabilidade da média.
+- **Decisão (com aprovação do autor):** gate v2 com tag `gate-v2`, commitado antes do run oficial.
+  - Só o A6 mudou: o desvio padrão da PR-AUC média entre 5 repetições da validação cruzada agrupada (sementes 0 a 4), com o modelo re-treinado em cada repetição, deve ser de no máximo 0,03, cerca de 3 vezes o ruído medido da média.
+  - Todos os outros critérios e a política de promoção continuam iguais.
+- **Evidência:**
+  - o teste fora do tempo não tinha sido lido por nenhum código quando a mudança foi feita;
+  - a única informação usada foi o treino.

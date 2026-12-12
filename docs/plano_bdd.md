@@ -590,7 +590,7 @@ gate ganhou uma regra explícita de promoção.
 | A3 | Precisão útil | precisão no threshold de pelo menos 1,5 vez a prevalência |
 | A4 | Calibração | Brier skill score positivo (melhor que a prevalência constante) |
 | A5 | Equidade | menor recall entre segmentos com pelo menos 10 positivos no teste de pelo menos 0,50 |
-| A6 | Estabilidade | desvio padrão da PR-AUC entre folds de no máximo 0,08 |
+| A6 | Estabilidade (v2) | desvio padrão da PR-AUC média entre 5 repetições da validação cruzada de no máximo 0,03. No v1 era o desvio entre folds de no máximo 0,08, trocado na D15 porque media o sorteio dos folds |
 | A7 | Contrato | testes de assinatura e de entrada inválida aprovados |
 | S1 | Superioridade | ganho de PR-AUC de pelo menos 0,02 sobre o melhor entre B1b e B2, com IC 95% pareado acima de zero |
 

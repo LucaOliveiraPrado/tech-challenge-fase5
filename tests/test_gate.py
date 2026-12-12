@@ -15,7 +15,7 @@ def metricas_boas(**ajustes):
         "precisao_sobre_prevalencia": 2.4,
         "brier_skill_score": 0.18,
         "menor_recall_segmento": 0.61,
-        "desvio_pr_auc_folds": 0.04,
+        "desvio_pr_auc_repeticoes": 0.015,
         "contrato_aprovado": True,
         "ganho_pr_auc_sobre_melhor_baseline": 0.05,
         "ic_inferior_ganho_pr_auc_sobre_melhor_baseline": 0.01,
@@ -24,7 +24,10 @@ def metricas_boas(**ajustes):
 
 
 def test_gate_congelado_tem_os_criterios_do_plano(gate):
-    assert gate["versao"] == 1
+    assert gate["versao"] == 2
+    a6 = gate["criterios_absolutos"]["A6"]
+    assert a6["metrica"] == "desvio_pr_auc_repeticoes"
+    assert (a6["limite"], len(a6["sementes"])) == (0.03, 5)
     assert set(gate["criterios_absolutos"]) == {"A1", "A2", "A3", "A4", "A5", "A6", "A7"}
     assert set(gate["criterio_superioridade"]) == {"S1"}
     assert gate["politica_threshold"]["custo_fn_sobre_fp"] == 3
@@ -68,7 +71,8 @@ def test_contrato_reprovado_bloqueia(gate):
     ("metrica", "valor_no_limite", "aprovado"),
     [
         ("recall_threshold", 0.60, True),
-        ("desvio_pr_auc_folds", 0.08, True),
+        ("desvio_pr_auc_repeticoes", 0.03, True),
+        ("desvio_pr_auc_repeticoes", 0.031, False),
         ("brier_skill_score", 0.0, False),
     ],
 )

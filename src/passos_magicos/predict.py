@@ -228,6 +228,45 @@ def prever(modelo, entrada: pd.DataFrame, metadados: dict) -> pd.DataFrame:
     return saida
 
 
+def verificar_contrato(modelo, metadados: dict, exemplo: dict) -> dict:
+    """Critério A7 do gate: o modelo treinado respeita o contrato com casos reais de uso.
+
+    `exemplo` é um registro sintético válido. Devolve cada checagem e o resultado geral.
+    """
+    def rodar(registros):
+        return prever(modelo, pd.DataFrame(registros), metadados)
+
+    sem_ida = {k: v for k, v in exemplo.items() if k != "ida"}
+    valido = rodar([exemplo]).iloc[0]
+    lote = rodar([exemplo, {**exemplo, "ida": 15.0}, exemplo])
+    checagens = {
+        "valido_tem_probabilidade_entre_0_e_1": valido["erro"] is None
+        and 0.0 <= float(valido["probabilidade_risco"]) <= 1.0,
+        "valido_tem_faixa_e_fatores": valido["faixa_risco"] in ("baixo", "medio", "alto")
+        and bool(valido["principais_fatores"]),
+        "valido_tem_aviso": valido["aviso"] == AVISO,
+        "fora_da_faixa_gera_erro": "ida" in (
+            rodar([{**exemplo, "ida": 15.0}]).iloc[0]["erro"] or ""),
+        "pedra_invalida_gera_erro": "pedra" in (
+            rodar([{**exemplo, "pedra": "Diamante"}]).iloc[0]["erro"] or ""),
+        "obrigatorio_ausente_gera_erro": "ida" in (rodar([sem_ida]).iloc[0]["erro"] or ""),
+        "lote_misto_isola_o_invalido": lote["erro"].isna().tolist() == [True, False, True],
+    }
+    try:
+        from mlflow.models.utils import _enforce_schema
+
+        from passos_magicos.tracking import assinatura
+
+        try:
+            _enforce_schema(pd.DataFrame([{**exemplo, "ida": "abc"}]), assinatura().inputs)
+            checagens["assinatura_barra_texto_em_numero"] = False
+        except Exception:  # noqa: BLE001
+            checagens["assinatura_barra_texto_em_numero"] = True
+    except ImportError:  # pragma: no cover
+        pass
+    return {"aprovado": all(checagens.values()), "checagens": checagens}
+
+
 try:  # o wrapper só existe onde o MLflow está instalado (treino e serving)
     import mlflow.pyfunc
 

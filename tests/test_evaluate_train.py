@@ -95,3 +95,8 @@ def test_protocolo_completo_com_dados_sinteticos(base_sintetica):
     assert b2["threshold"]["threshold"] == esperado
     assert not np.isnan(b2["cv"].oof).any()
     assert res["decisao_gate"]["promovido"] in ("candidato", "baseline_logistico", None)
+    # A6 (gate v2): 5 repetições da validação cruzada para candidato e B2
+    for nome in ("C2_hgb_teste", "B2_logistica"):
+        assert len(res["estabilidade"][nome]["pr_auc_media_por_repeticao"]) == 5
+        assert res["metricas_gate"]["candidato" if nome != "B2_logistica"
+                                    else "baseline_logistico"]["desvio_pr_auc_repeticoes"] >= 0

@@ -172,9 +172,9 @@ def calibracao_por_faixa(y, p, n_faixas: int = 10) -> list[dict]:
     return saida
 
 
-def metricas_para_gate(teste: dict, desvio_pr_auc_folds: float, contrato_aprovado: bool,
+def metricas_para_gate(teste: dict, desvio_pr_auc_repeticoes: float, contrato_aprovado: bool,
                        ganho: dict | None = None) -> dict:
-    """Converte as métricas do teste no dicionário que config/quality_gate.yaml espera."""
+    """Converte as métricas do teste no dicionário que config/quality_gate.yaml (v2) espera."""
     prev = teste["ordenacao"]["prevalencia"]
     saida = {
         "pr_auc_sobre_prevalencia": teste["ordenacao"]["pr_auc"] / prev,
@@ -182,7 +182,7 @@ def metricas_para_gate(teste: dict, desvio_pr_auc_folds: float, contrato_aprovad
         "precisao_sobre_prevalencia": teste["threshold"]["precisao"] / prev,
         "brier_skill_score": teste["ordenacao"]["brier_skill_score"],
         "menor_recall_segmento": teste.get("menor_recall_segmento"),
-        "desvio_pr_auc_folds": desvio_pr_auc_folds,
+        "desvio_pr_auc_repeticoes": desvio_pr_auc_repeticoes,
         "contrato_aprovado": contrato_aprovado,
     }
     if ganho is not None:

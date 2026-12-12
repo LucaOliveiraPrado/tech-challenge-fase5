@@ -1,0 +1,38 @@
+# Dados da ONG: nunca versionar (contém RA, datas de nascimento e nomes de avaliadores)
+data/
+*.xlsx
+*.xls
+*.csv
+*.parquet
+
+# Enunciado e materiais da FIAP
+Datathon Fase 5*.pdf
+
+# Credenciais e configuração local
+.env
+.env.*
+!.env.example
+.databrickscfg
+*.pem
+*.key
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# MLflow local e artefatos temporários
+mlruns/
+mlartifacts/
+.cache/
+
+# Databricks bundle
+.databricks/
+
+# Vídeo (montagem local; versão final vai para a release)
+video/

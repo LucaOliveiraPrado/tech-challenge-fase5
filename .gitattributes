@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.xlsx binary
+*.parquet binary
+*.png binary
+*.pdf binary
+*.mp4 binary

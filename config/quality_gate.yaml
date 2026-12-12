@@ -1,0 +1,90 @@
+# Quality gate v1 (Requisito 6). Congelado ANTES de qualquer treino de modelo:
+# a prova é o commit deste arquivo e a tag git "gate-v1", anteriores a todos os
+# runs do experimento oficial no MLflow. Qualquer mudança cria "gate-v2" com
+# justificativa em reports/decisoes_tecnicas.md e nunca com base no conjunto de teste.
+#
+# Contexto conhecido no congelamento (reports/qualidade_dados.json):
+#   treino 1.228 pares, 123 positivos (prevalência 10,0%)
+#   teste fora do tempo 2024->2025: 752 pares, 100 positivos (prevalência 13,3%)
+versao: 1
+congelado_em: "2026-12-12"
+alvo: alvo_quartzo_t1
+conjunto_de_avaliacao: "teste fora do tempo 2024->2025, avaliado uma única vez"
+metrica_principal: pr_auc
+
+# Como o threshold operacional é escolhido (somente com o treino).
+politica_threshold:
+  metodo: menor_custo_esperado_nas_previsoes_fora_da_amostra_da_validacao_cruzada
+  custo_fn_sobre_fp: 3      # deixar de ver um estudante em risco custa 3 conversas a mais
+  sensibilidade: [1, 2, 3, 5]
+
+bootstrap:
+  reamostragens: 1000
+  confianca: 0.95
+  semente: 42
+
+# Seleção do candidato: pela PR-AUC média da validação cruzada agrupada por
+# estudante. O teste nunca é usado para escolher modelo, threshold ou feature.
+selecao_do_candidato: maior_pr_auc_media_na_validacao_cruzada
+
+baselines:
+  B0: "prevalência constante"
+  B1a: "regra de persistência: Quartzo em t prevê Quartzo em t+1"
+  B1b: "regra de negócio: prioriza menor INDE em t (score = 10 - INDE)"
+  B2: "regressão logística regularizada"
+
+# Critérios absolutos: toda versão precisa atender todos para virar champion.
+criterios_absolutos:
+  A1:
+    descricao: "PR-AUC no teste de pelo menos 2 vezes a prevalência do teste"
+    metrica: pr_auc_sobre_prevalencia
+    operador: ">="
+    limite: 2.0
+  A2:
+    descricao: "recall no threshold escolhido"
+    metrica: recall_threshold
+    operador: ">="
+    limite: 0.60
+  A3:
+    descricao: "precisão no threshold de pelo menos 1,5 vez a prevalência do teste"
+    metrica: precisao_sobre_prevalencia
+    operador: ">="
+    limite: 1.5
+  A4:
+    descricao: "Brier skill score positivo (melhor calibrado que a prevalência constante)"
+    metrica: brier_skill_score
+    operador: ">"
+    limite: 0.0
+  A5:
+    descricao: "menor recall entre segmentos com pelo menos 10 positivos no teste"
+    metrica: menor_recall_segmento
+    operador: ">="
+    limite: 0.50
+    segmentos: [auditoria_genero, escola_publica, faixa_fase]
+  A6:
+    descricao: "desvio padrão da PR-AUC entre os folds da validação cruzada"
+    metrica: desvio_pr_auc_folds
+    operador: "<="
+    limite: 0.08
+  A7:
+    descricao: "testes de contrato (assinatura e entrada inválida) aprovados"
+    metrica: contrato_aprovado
+    operador: "=="
+    limite: true
+
+# Critério de superioridade: um modelo mais complexo só substitui o melhor
+# baseline se provar ganho com intervalo de confiança.
+criterio_superioridade:
+  S1:
+    descricao: "ganho de PR-AUC no teste sobre o melhor entre B1b e B2, com IC 95% pareado acima de zero"
+    metrica: ganho_pr_auc_sobre_melhor_baseline
+    operador: ">="
+    limite: 0.02
+    exige_limite_inferior_ic_positivo: true
+
+# Regra de promoção, aplicada nesta ordem:
+# 1. Se o candidato atende A1 a A7 e S1, ele recebe o alias "champion".
+# 2. Senão, se a regressão logística (B2) atende A1 a A7, B2 recebe "champion"
+#    (o modelo mais simples que passa nos critérios absolutos).
+# 3. Senão, nenhuma versão é promovida; o alias "champion" não muda e a falha é documentada.
+politica_promocao: [candidato_com_superioridade, baseline_logistico, nenhum]

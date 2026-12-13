@@ -240,3 +240,22 @@ Formato: problema, alternativas, decisão e evidência. Números de
   - drift real com 8 features em ação. O IPP tem PSI 4,18 só por cobertura (45% de ausentes para 0%, com a média estável); IPS, IAA, notas e IPV mudaram de valor.
   - A proporção acima do limiar subiu de 13,5% para 25,1%.
   - O drift simulado disparou 19 alertas, com a proporção acima do limiar em 43,6%.
+
+## D21. Reprodutibilidade verificável: cenários BDD, CI com gitleaks e README gerado dos relatórios
+
+- **Problema:** o enunciado pede código organizado no GitHub, instruções de execução e nenhum segredo ou dado pessoal no repositório. O avaliador precisa conferir isso sem depender da máquina do autor.
+- **Alternativas:**
+  - só os testes unitários, sem critérios de aceite legíveis;
+  - a gitleaks-action, que desde a v2 tem licença comercial própria;
+  - pre-commit obrigatório, que depende de cada máquina;
+  - README com números escritos à mão.
+- **Decisão:**
+  - cenários BDD em português (pytest-bdd, `tests/features/`), ligados às mesmas funções do pacote e rodando só com dados sintéticos;
+  - CI no GitHub Actions a cada push e pull request: ruff, pytest, conferência do README e a CLI do gitleaks (licença MIT), baixada da release oficial com o hash conferido, em todo o histórico;
+  - regras extras no gitleaks para endereço de workspace, URL de App e token da Databricks;
+  - tabelas numéricas do README geradas de `reports/*.json` por `scripts/gerar_readme.py`; o CI e um cenário BDD falham se o README divergir;
+  - `scripts/databricks/preparar_workspace.py` cria, sem duplicar, o que o bundle não declara (schemas, volume com a base e experimento).
+- **Evidência:**
+  - 128 testes passando localmente, dos quais 35 são cenários BDD;
+  - `preparar_workspace.py` rodado no workspace atual: tudo já existia e nada foi alterado;
+  - o CI só roda depois do push da branch.

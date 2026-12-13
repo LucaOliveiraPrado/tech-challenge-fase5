@@ -1,0 +1,23 @@
+# Configuração do gitleaks (F0, F18): regras padrão mais as específicas do projeto.
+title = "passos-magicos-mlops"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "databricks-workspace-host"
+description = "Endereço de workspace Databricks (deve ficar no perfil do CLI, nunca no repositório)"
+regex = '''dbc-[0-9a-f]{8}-[0-9a-f]{4}\.cloud\.databricks\.com'''
+keywords = ["cloud.databricks.com"]
+
+[[rules]]
+id = "databricks-app-url"
+description = "URL de Databricks App (contém o identificador do workspace)"
+regex = '''[a-z0-9-]+-[0-9]{10,}\.(aws|azure|gcp)\.databricksapps\.com'''
+keywords = ["databricksapps.com"]
+
+[[rules]]
+id = "databricks-pat"
+description = "Token pessoal do Databricks"
+regex = '''dapi[0-9a-f]{32}(-[0-9])?'''
+keywords = ["dapi"]

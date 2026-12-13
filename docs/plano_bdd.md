@@ -19,7 +19,14 @@ Versão 0.4, 12/12/2026. Status:
   - log de inferências próprio, com lote, App e cliente gravando (D18);
   - App no Databricks Apps, testado no navegador (D19);
   - monitoramento com drift real e simulado (D20);
-  - `docs/monitoring_plan.md`.
+  - `docs/monitoring_plan.md`;
+- **M5 em andamento (reprodutibilidade e documentação)**:
+  - cenários BDD executáveis em `tests/features/` (pytest-bdd);
+  - CI no GitHub Actions com ruff, pytest, conferência do README e gitleaks (D21);
+  - README com mapas requisito → evidência e entregável → evidência, tabelas geradas de `reports/*.json` e passo a passo;
+  - `docs/architecture.md`, `requirements.txt` e `scripts/databricks/preparar_workspace.py`;
+  - o job `pipeline_completo` com dois comandos não foi criado: rodar o treino oficial de novo registraria novas versões, então o README lista os jobs em sequência;
+  - falta o CI rodar no GitHub (depende do push) e a apresentação em PDF, que segue com o vídeo no M6.
 
 > Este documento é o contrato de trabalho do projeto. Cada etapa vira uma
 > **Funcionalidade** com cenários Dado/Quando/Então que funcionam como critério

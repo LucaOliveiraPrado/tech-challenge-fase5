@@ -1,9 +1,13 @@
 # Databricks Asset Bundle: o pipeline inteiro declarado como código (F15).
 #
+#   uv run python scripts/databricks/preparar_workspace.py --perfil <perfil> --base <xlsx>
 #   databricks bundle deploy -p <perfil>
-#   databricks bundle run pipeline_dados -p <perfil>
-#   databricks bundle run treino_esqueleto -p <perfil>
+#   databricks bundle run pipeline_dados -p <perfil>     # bronze, silver e gold
+#   databricks bundle run treino_oficial -p <perfil>     # 12 modelos, teste, gate e registro
+#   databricks bundle run operacao_sombra -p <perfil>    # lote e monitoramento
+#   databricks bundle run radar_app -p <perfil>          # App de consumo
 #
+# Passo a passo completo, com o endpoint, na seção 7 do README.
 # O endereço do workspace vem do perfil do CLI (nada de host ou token no repositório).
 bundle:
   name: passos-magicos-mlops

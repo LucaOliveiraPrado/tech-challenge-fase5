@@ -26,7 +26,17 @@ Versão 0.4, 12/12/2026. Status:
   - README com mapas requisito → evidência e entregável → evidência, tabelas geradas de `reports/*.json` e passo a passo;
   - `docs/architecture.md`, `requirements.txt` e `scripts/databricks/preparar_workspace.py`;
   - o job `pipeline_completo` com dois comandos não foi criado: rodar o treino oficial de novo registraria novas versões, então o README lista os jobs em sequência;
-  - falta o CI rodar no GitHub (depende do push) e a apresentação em PDF, que segue com o vídeo no M6.
+  - falta o CI rodar no GitHub (depende do push);
+- **M6 concluído (apresentação e vídeo, aprovado pelo usuário em 2026-12-16)**:
+  - roteiro em `reports/roteiro_video.md`: 15 blocos e 583 palavras, perto de 3:45 no ritmo da gravação da Fase 4;
+  - apresentação de 16 slides (problema, arquitetura, escolhas técnicas, avaliação, deploy, riscos e próximos passos), exportável em PDF;
+  - voz gravada pelo usuário em 15 blocos, tratada (cliques de teclado removidos pelo detector de voz, 3 tentativas erradas cortadas, pausas pela pontuação, volume em -16 LUFS) e conferida por transcrição;
+  - vídeo montado com 4:21: animações rápidas que começam antes da fala, 2,5 s de leitura depois da última animação de cada cena, slides animados e telas reais da Databricks (job, MLflow, Unity Catalog, endpoint, App e monitoramento) com zoom, realce e cursor, e dados pessoais borrados;
+  - scripts de montagem em `scripts/video/`, para remontar se alguma fala for regravada;
+  - PDF da apresentação (17 slides) gerado localmente a partir do deck;
+- **M7 em andamento (entrega)**:
+  - pacote em `entregavel/` (fora do git): vídeo, PDF e rascunho do TXT com link e minuto do vídeo para cada entregável;
+  - falta: commit do M6, push da branch e das tags, PR para develop e release para main, release v1.0 com vídeo e PDF, repositório público (só com confirmação) e envio do TXT no FIAP ON.
 
 > Este documento é o contrato de trabalho do projeto. Cada etapa vira uma
 > **Funcionalidade** com cenários Dado/Quando/Então que funcionam como critério

@@ -112,9 +112,10 @@ Prevalência no teste: 13,3%. Ganho de PR-AUC do candidato sobre a B2 no teste: 
 A métrica principal é a PR-AUC, porque as classes são desbalanceadas e o que importa é a
 qualidade do topo da lista. O threshold minimiza o custo com um falso negativo valendo 3
 falsos positivos (deixar de acompanhar quem precisava pesa mais que uma conversa a mais).
-Recall por segmento, calibração, IC por bootstrap e estudantes não vistos no treino estão em
-[docs/avaliacao_e_gate.md](docs/avaliacao_e_gate.md) e nos gráficos de
-[docs/evidencias/](docs/evidencias/).
+A análise de erros (quem o modelo não vê e por quê), o recall por segmento, a calibração, o IC
+por bootstrap e os estudantes não vistos no treino estão em
+[docs/avaliacao_e_gate.md](docs/avaliacao_e_gate.md). As telas da Databricks e os gráficos do
+run estão em [docs/evidencias/](docs/evidencias/README.md).
 
 ### Quality gate
 
@@ -227,17 +228,17 @@ Operação e monitoramento (`reports/operacao.json`):
 |---|---|
 | 01. Repositório GitHub | este repositório, com o passo a passo da seção 7 |
 | 02. Pipeline de dados e features | [pipelines/01_bronze.py](pipelines/01_bronze.py) a [03_gold.py](pipelines/03_gold.py), [src/passos_magicos/](src/passos_magicos/), `reports/qualidade_dados.json`, [docs/transformacoes.md](docs/transformacoes.md) |
-| 03. Experimentos MLflow | experimento da seção 3; gráficos em [docs/evidencias/](docs/evidencias/) |
-| 04. Modelo registrado | seção 3 (rastreabilidade), [docs/model_card.md](docs/model_card.md) |
+| 03. Experimentos MLflow | experimento da seção 3; [telas do MLflow e gráficos do run](docs/evidencias/README.md#entregável-03-experimentos-no-mlflow), `reports/relatorio_oficial.json` |
+| 04. Modelo registrado | seção 3 (rastreabilidade), [telas do Unity Catalog](docs/evidencias/README.md#entregáveis-04-e-05-modelo-registrado-e-gate), [docs/model_card.md](docs/model_card.md) |
 | 05. Quality gate documentado | [docs/avaliacao_e_gate.md](docs/avaliacao_e_gate.md), seção 3 |
-| 06. Deploy e inferência | seção 4, [docs/deploy_e_consumo.md](docs/deploy_e_consumo.md), `reports/smoke_test_endpoint.json` |
-| 07. Aplicação ou cliente de consumo | [app/](app/), [scripts/cliente_inferencia.py](scripts/cliente_inferencia.py) |
+| 06. Deploy e inferência | seção 4, [tela do endpoint](docs/evidencias/README.md#entregável-06-endpoint), [docs/deploy_e_consumo.md](docs/deploy_e_consumo.md), `reports/smoke_test_endpoint.json` |
+| 07. Aplicação ou cliente de consumo | [app/](app/), [telas do App](docs/evidencias/README.md#entregável-07-app), [scripts/cliente_inferencia.py](scripts/cliente_inferencia.py) |
 | 08. Monitoramento e governança | [docs/monitoring_plan.md](docs/monitoring_plan.md), [docs/model_card.md](docs/model_card.md), `reports/operacao.json` |
 | 09. Relatório técnico e apresentação | [Apresentacao_Datathon_Fase5.pdf](https://github.com/LucaOliveiraPrado/tech-challenge-fase5/releases/download/v1.0/Apresentacao_Datathon_Fase5.pdf), na [release v1.0](https://github.com/LucaOliveiraPrado/tech-challenge-fase5/releases/tag/v1.0) |
 | 10. Vídeo demonstrativo | [Video_Datathon_Fase5.mp4](https://github.com/LucaOliveiraPrado/tech-challenge-fase5/releases/download/v1.0/Video_Datathon_Fase5.mp4), na [release v1.0](https://github.com/LucaOliveiraPrado/tech-challenge-fase5/releases/tag/v1.0); roteiro em [reports/roteiro_video.md](reports/roteiro_video.md) |
 
 Todas as decisões técnicas, com problema, alternativas, decisão e evidência, estão em
-[reports/decisoes_tecnicas.md](reports/decisoes_tecnicas.md) (D1 a D20). O plano de trabalho
+[reports/decisoes_tecnicas.md](reports/decisoes_tecnicas.md) (D1 a D21). O plano de trabalho
 em BDD está em [docs/plano_bdd.md](docs/plano_bdd.md).
 
 ## 7. Como reproduzir

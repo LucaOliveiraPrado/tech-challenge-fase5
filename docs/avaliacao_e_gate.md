@@ -55,7 +55,49 @@ Esses números descrevem em que o modelo se apoia. São associações, não caus
 
 ![Importância](evidencias/run_oficial_importancia.png)
 
-## 4. Quality gate v2: resultado
+## 4. Análise de erros
+
+Números da B2, a versão servida, no teste fora do tempo e no threshold de 0,224
+(`reports/relatorio_oficial.json`, campo `teste`). Nada foi reavaliado para esta seção.
+
+| | Chegou a Quartzo | Não chegou |
+|---|---|---|
+| **Sinalizado** | 52 (acerto) | 50 (falso positivo) |
+| **Não sinalizado** | 48 (falso negativo) | 602 (acerto) |
+
+**O que cada erro significa para a ONG.** Um falso positivo é uma conversa a mais com um
+estudante que terminaria bem: 50 em 652, ou 7,7%. Um falso negativo é um estudante que
+precisava de apoio e não apareceu na lista: 48 em 100. Por isso o falso negativo pesa 3 vezes
+mais na escolha do threshold, e por isso o recall abaixo do mínimo reprova o modelo.
+
+**Onde o modelo erra mais:**
+
+| Segmento | Chegaram a Quartzo | Encontrados | Não vistos | Recall | Precisão |
+|---|---|---|---|---|---|
+| Meninas | 44 | 20 | 24 | 0,45 | 0,50 |
+| Meninos | 56 | 32 | 24 | 0,57 | 0,52 |
+| Alfa à fase 2 | 76 | 40 | 36 | 0,53 | 0,59 |
+| Fases 3 e 4 | 20 | 11 | 9 | 0,55 | 0,35 |
+
+- **Meninas:** o modelo deixa de ver o mesmo número de meninas e de meninos (24), mas elas são menos entre os casos, então o recall cai para 0,45. Com 44 casos a estimativa é imprecisa, mas o critério A5 foi fixado antes e vale.
+- **Fases 3 e 4:** o recall é parecido, mas a precisão cai para 0,35: cerca de 2 em cada 3 sinalizados não chegam a Quartzo.
+- **Erro difícil de corrigir pelo threshold:** cerca de 22 dos 48 não vistos receberam probabilidade abaixo de 0,10 (527 estudantes nessa faixa, com taxa real de 4,2%). São quedas que os indicadores do ano anterior não anunciavam; baixar o corte até eles sinalizaria a maior parte da base.
+- **Fases 5 a 7 e escola não pública:** menos de 5 casos positivos cada, sem amostra para conclusão.
+
+**Efeito do peso do falso negativo.** Medido só no treino, nas previsões fora da amostra da
+validação cruzada (123 positivos):
+
+| Peso do falso negativo | Threshold | Falsos positivos | Falsos negativos | Recall |
+|---|---|---|---|---|
+| 1 | 0,572 | 13 | 99 | 0,20 |
+| 2 | 0,421 | 33 | 84 | 0,32 |
+| **3 (escolhido)** | **0,224** | **89** | **58** | **0,53** |
+| 5 | 0,155 | 143 | 43 | 0,65 |
+
+Passar o peso de 3 para 5 encontraria 15 estudantes a mais ao custo de 54 conversas a mais. É
+uma escolha de capacidade da equipe pedagógica, não do modelo, e entra na próxima avaliação
+pelo recall mínimo do gate v3 (D17).
+## 5. Quality gate v2: resultado
 
 | Critério | Limite | B2 regressão logística | C1 Random Forest |
 |---|---|---|---|
@@ -82,7 +124,7 @@ idade e anos no programa teve PR-AUC de 0,165 na validação e 0,127 no teste. E
 reprovada em A1, A2, A3, A4, A5 e S1 e registrada como versão 3, com
 `gate_status = reprovado` e sem alias.
 
-## 5. Registro no Unity Catalog após o run
+## 6. Registro no Unity Catalog após o run
 
 | Versão | Modelo | gate_status | Alias |
 |---|---|---|---|
@@ -90,7 +132,7 @@ reprovada em A1, A2, A3, A4, A5 e S1 e registrada como versão 3, com
 | 2 | C1 Random Forest | reprovado (A2, A5, S1) | `challenger` |
 | 3 | demonstração: idade e anos no programa | reprovado (A1 a A5, S1) | nenhum |
 
-## 6. O que aprendemos e o que vem depois
+## 7. O que aprendemos e o que vem depois
 
 - **O conflito já aparecia no treino.** O threshold de menor custo e o recall mínimo de 0,60 eram incoerentes para este volume de dados: no esqueleto, o recall fora da amostra foi 0,53. O conflito só foi percebido depois do teste.
 - **O critério não foi alterado depois do teste.** A correção está pré-registrada como gate v3 (`docs/quality_gate_v3_proposta.yaml`, D17):

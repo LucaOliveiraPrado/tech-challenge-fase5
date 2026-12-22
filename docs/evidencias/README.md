@@ -4,7 +4,11 @@ O workspace da Databricks Free Edition é privado. Por isso, as telas ficam aqui
 os gráficos gerados pelo run oficial. As telas são quadros do vídeo de demonstração
 ([release v1.0](https://github.com/LucaOliveiraPrado/tech-challenge-fase5/releases/tag/v1.0)):
 o destaque em laranja e o escurecimento vêm da edição, e o e-mail do autor e o endereço do
-workspace estão borrados.
+workspace estão borrados. As duas telas de métricas do MLflow foram capturadas depois, em
+22/12/2026, dos mesmos runs.
+
+As telas do endpoint e do App mostram o estado na data da gravação, não um serviço mantido no
+ar. Para recriá-los, siga a seção 7 do [README](../../README.md).
 
 ## Entregável 02: pipeline de dados
 
@@ -29,7 +33,16 @@ Parâmetros da rodada:
 
 ![Parâmetros do run](telas/04_mlflow_parametros.jpg)
 
-As métricas ficam nos runs filhos e no artefato `relatorio_oficial.json`, copiado para
+Comparação dos quatro baselines com o Random Forest candidato, no teste fora do tempo: a B2 tem a
+maior PR-AUC (0,582) e o maior recall no threshold (0,52).
+
+![Comparação das métricas no MLflow](telas/13_mlflow_comparacao.jpg)
+
+Run filho da B2, com métricas e parâmetros:
+
+![Run da B2](telas/14_mlflow_run_b2.jpg)
+
+As métricas também estão no artefato `relatorio_oficial.json`, copiado para
 [reports/relatorio_oficial.json](../../reports/relatorio_oficial.json). A comparação completa
 está em [avaliacao_e_gate.md](../avaliacao_e_gate.md). Gráficos que o próprio run gravou:
 

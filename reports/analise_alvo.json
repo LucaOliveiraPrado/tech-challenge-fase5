@@ -1,0 +1,489 @@
+{
+  "ligacao": [
+    {
+      "transicao": "2022->2023",
+      "metodo": "ra",
+      "alunos_t": 860,
+      "alunos_t1": 1014,
+      "pares": 600,
+      "taxa_ligacao_sobre_t": 0.6977,
+      "nasc_confere": 0.9917,
+      "genero_confere": 0.98,
+      "ingresso_confere": 1.0
+    },
+    {
+      "transicao": "2023->2024",
+      "metodo": "ra",
+      "alunos_t": 1014,
+      "alunos_t1": 1156,
+      "pares": 765,
+      "taxa_ligacao_sobre_t": 0.7544,
+      "nasc_confere": 0.9961,
+      "genero_confere": 1.0,
+      "ingresso_confere": 0.7399
+    },
+    {
+      "transicao": "2024->2025",
+      "metodo": "chave_nasc_genero_inde",
+      "alunos_t": 1156,
+      "alunos_t1": 1062,
+      "pares": 752,
+      "taxa_ligacao_sobre_t": 0.6505,
+      "nasc_confere": 1.0,
+      "genero_confere": 1.0,
+      "ingresso_confere": 0.9973
+    }
+  ],
+  "funil_populacao": {
+    "pares_ligados": 2117,
+    "apos_checar_nascimento_e_genero": 2097,
+    "apos_restringir_fase_escolar_em_t": 2038,
+    "apos_exigir_inde_em_t": 2022,
+    "apos_exigir_pedra_em_t1": 1980
+  },
+  "cortes_pedra_por_ano": {
+    "2022": {
+      "media_inde": 7.036,
+      "desvio_inde": 1.018,
+      "faixas": {
+        "quartzo": {
+          "min": 3.032,
+          "max": 5.989,
+          "n": 132
+        },
+        "agata": {
+          "min": 6.011,
+          "max": 7.028,
+          "n": 250
+        },
+        "ametista": {
+          "min": 7.035,
+          "max": 8.058,
+          "n": 348
+        },
+        "topazio": {
+          "min": 8.06,
+          "max": 9.442,
+          "n": 130
+        }
+      }
+    },
+    "2023": {
+      "media_inde": 7.342,
+      "desvio_inde": 0.902,
+      "faixas": {
+        "quartzo": {
+          "min": 3.746,
+          "max": 5.996,
+          "n": 72
+        },
+        "agata": {
+          "min": 6.009,
+          "max": 6.994,
+          "n": 246
+        },
+        "ametista": {
+          "min": 7.0,
+          "max": 7.997,
+          "n": 381
+        },
+        "topazio": {
+          "min": 8.003,
+          "max": 9.371,
+          "n": 232
+        }
+      }
+    },
+    "2024": {
+      "media_inde": 7.397,
+      "desvio_inde": 1.014,
+      "faixas": {
+        "quartzo": {
+          "min": 3.789,
+          "max": 5.984,
+          "n": 112
+        },
+        "agata": {
+          "min": 6.015,
+          "max": 7.0,
+          "n": 225
+        },
+        "ametista": {
+          "min": 7.003,
+          "max": 7.994,
+          "n": 391
+        },
+        "topazio": {
+          "min": 8.003,
+          "max": 9.531,
+          "n": 326
+        }
+      }
+    },
+    "2025": {
+      "media_inde": 7.38,
+      "desvio_inde": 1.133,
+      "faixas": {
+        "quartzo": {
+          "min": 2.69,
+          "max": 6.0,
+          "n": 125
+        },
+        "agata": {
+          "min": 6.003,
+          "max": 7.0,
+          "n": 243
+        },
+        "ametista": {
+          "min": 7.007,
+          "max": 7.997,
+          "n": 354
+        },
+        "topazio": {
+          "min": 8.003,
+          "max": 9.76,
+          "n": 340
+        }
+      }
+    }
+  },
+  "reconstrucao_inde_mesmo_ano": {
+    "2022": {
+      "n": 860,
+      "indicadores_presentes": [
+        "ian",
+        "ida",
+        "ieg",
+        "iaa",
+        "ips",
+        "ipv"
+      ],
+      "r2_regressao_linear": 0.9898,
+      "coeficientes_regressao": {
+        "ian": 0.105,
+        "ida": 0.192,
+        "ieg": 0.198,
+        "iaa": 0.089,
+        "ips": 0.099,
+        "ipv": 0.25
+      }
+    },
+    "2023": {
+      "n": 931,
+      "indicadores_presentes": [
+        "ian",
+        "ida",
+        "ieg",
+        "iaa",
+        "ips",
+        "ipp",
+        "ipv"
+      ],
+      "r2_regressao_linear": 1.0,
+      "coeficientes_regressao": {
+        "ian": 0.1,
+        "ida": 0.2,
+        "ieg": 0.2,
+        "iaa": 0.1,
+        "ips": 0.1,
+        "ipp": 0.1,
+        "ipv": 0.2
+      },
+      "formula_oficial_erro_medio_abs": 0.0051,
+      "formula_oficial_pct_erro_menor_0_01": 0.9484
+    },
+    "2024": {
+      "n": 1054,
+      "indicadores_presentes": [
+        "ian",
+        "ida",
+        "ieg",
+        "iaa",
+        "ips",
+        "ipp",
+        "ipv"
+      ],
+      "r2_regressao_linear": 1.0,
+      "coeficientes_regressao": {
+        "ian": 0.1,
+        "ida": 0.2,
+        "ieg": 0.2,
+        "iaa": 0.1,
+        "ips": 0.1,
+        "ipp": 0.1,
+        "ipv": 0.2
+      },
+      "formula_oficial_erro_medio_abs": 0.0,
+      "formula_oficial_pct_erro_menor_0_01": 1.0
+    },
+    "2025": {
+      "n": 1062,
+      "indicadores_presentes": [
+        "ian",
+        "ida",
+        "ieg",
+        "iaa",
+        "ips",
+        "ipp",
+        "ipv"
+      ],
+      "r2_regressao_linear": 0.9907,
+      "coeficientes_regressao": {
+        "ian": 0.094,
+        "ida": 0.202,
+        "ieg": 0.203,
+        "iaa": 0.105,
+        "ips": 0.099,
+        "ipp": 0.13,
+        "ipv": 0.168
+      },
+      "formula_oficial_erro_medio_abs": 0.019,
+      "formula_oficial_pct_erro_menor_0_01": 0.9718
+    }
+  },
+  "alvos": {
+    "H1a_quartzo_t1": {
+      "2022->2023": {
+        "exemplos": 553,
+        "positivos": 51,
+        "prevalencia": 0.0922
+      },
+      "2023->2024": {
+        "exemplos": 675,
+        "positivos": 72,
+        "prevalencia": 0.1067
+      },
+      "2024->2025": {
+        "exemplos": 752,
+        "positivos": 100,
+        "prevalencia": 0.133
+      },
+      "_criterio_volume": {
+        "positivos_treino": 123,
+        "positivos_teste": 100,
+        "atende": true
+      }
+    },
+    "H1b_queda_pedra": {
+      "2022->2023": {
+        "exemplos": 553,
+        "positivos": 134,
+        "prevalencia": 0.2423
+      },
+      "2023->2024": {
+        "exemplos": 675,
+        "positivos": 175,
+        "prevalencia": 0.2593
+      },
+      "2024->2025": {
+        "exemplos": 752,
+        "positivos": 247,
+        "prevalencia": 0.3285
+      },
+      "_criterio_volume": {
+        "positivos_treino": 309,
+        "positivos_teste": 247,
+        "atende": true
+      }
+    },
+    "H1c_quartzo_ou_queda": {
+      "2022->2023": {
+        "exemplos": 553,
+        "positivos": 151,
+        "prevalencia": 0.2731
+      },
+      "2023->2024": {
+        "exemplos": 675,
+        "positivos": 193,
+        "prevalencia": 0.2859
+      },
+      "2024->2025": {
+        "exemplos": 752,
+        "positivos": 276,
+        "prevalencia": 0.367
+      },
+      "_criterio_volume": {
+        "positivos_treino": 344,
+        "positivos_teste": 276,
+        "atende": true
+      }
+    },
+    "H2_ponto_virada_t1": {
+      "rotulos_preenchidos_por_transicao": {
+        "2022->2023": 0,
+        "2023->2024": 0,
+        "2024->2025": 0
+      },
+      "rotulos_preenchidos_por_ano": {
+        "2022": 860,
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      }
+    },
+    "H3_inde_t1": {
+      "2022->2023": {
+        "exemplos": 553,
+        "media_inde_t1": 7.237,
+        "media_delta_inde": -0.02,
+        "correlacao_inde_t_t1": 0.659
+      },
+      "2023->2024": {
+        "exemplos": 675,
+        "media_inde_t1": 7.405,
+        "media_delta_inde": -0.051,
+        "correlacao_inde_t_t1": 0.642
+      },
+      "2024->2025": {
+        "exemplos": 752,
+        "media_inde_t1": 7.387,
+        "media_delta_inde": -0.216,
+        "correlacao_inde_t_t1": 0.718
+      }
+    }
+  },
+  "baseline_persistencia_H1a": {
+    "2022->2023": {
+      "sinalizados": 47,
+      "precisao": 0.3617,
+      "recall": 0.3333,
+      "casos_novos_no_alvo": 34
+    },
+    "2023->2024": {
+      "sinalizados": 40,
+      "precisao": 0.45,
+      "recall": 0.25,
+      "casos_novos_no_alvo": 54
+    },
+    "2024->2025": {
+      "sinalizados": 44,
+      "precisao": 0.6591,
+      "recall": 0.29,
+      "casos_novos_no_alvo": 71
+    }
+  },
+  "transicao_pedra_t_para_t1": {
+    "2022->2023": {
+      "quartzo": {
+        "quartzo": 17,
+        "agata": 26,
+        "ametista": 7,
+        "topazio": 1
+      },
+      "agata": {
+        "quartzo": 25,
+        "agata": 76,
+        "ametista": 54,
+        "topazio": 6
+      },
+      "ametista": {
+        "quartzo": 5,
+        "agata": 47,
+        "ametista": 130,
+        "topazio": 40
+      },
+      "topazio": {
+        "quartzo": 0,
+        "agata": 6,
+        "ametista": 53,
+        "topazio": 60
+      }
+    },
+    "2023->2024": {
+      "quartzo": {
+        "quartzo": 18,
+        "agata": 31,
+        "ametista": 22,
+        "topazio": 1
+      },
+      "agata": {
+        "quartzo": 17,
+        "agata": 68,
+        "ametista": 59,
+        "topazio": 8
+      },
+      "ametista": {
+        "quartzo": 5,
+        "agata": 41,
+        "ametista": 129,
+        "topazio": 54
+      },
+      "topazio": {
+        "quartzo": 0,
+        "agata": 12,
+        "ametista": 89,
+        "topazio": 121
+      }
+    },
+    "2024->2025": {
+      "quartzo": {
+        "quartzo": 29,
+        "agata": 44,
+        "ametista": 23,
+        "topazio": 4
+      },
+      "agata": {
+        "quartzo": 11,
+        "agata": 52,
+        "ametista": 89,
+        "topazio": 12
+      },
+      "ametista": {
+        "quartzo": 3,
+        "agata": 38,
+        "ametista": 114,
+        "topazio": 75
+      },
+      "topazio": {
+        "quartzo": 1,
+        "agata": 5,
+        "ametista": 61,
+        "topazio": 191
+      }
+    }
+  },
+  "atrito": {
+    "2022->2023": {
+      "alunos_t_fase_escolar": 860,
+      "sem_par_em_t1": 0.3023,
+      "por_fase": {
+        "0": 0.2211,
+        "1": 0.2604,
+        "2": 0.2774,
+        "3": 0.4257,
+        "4": 0.3421,
+        "5": 0.3333,
+        "6": 0.3333,
+        "7": 0.4762
+      }
+    },
+    "2023->2024": {
+      "alunos_t_fase_escolar": 951,
+      "sem_par_em_t1": 0.2576,
+      "por_fase": {
+        "0": 0.2468,
+        "1": 0.2023,
+        "2": 0.235,
+        "3": 0.2879,
+        "4": 0.2872,
+        "5": 0.3385,
+        "6": 0.4848,
+        "7": 0.1304
+      }
+    },
+    "2024->2025": {
+      "alunos_t_fase_escolar": 1054,
+      "sem_par_em_t1": 0.2865,
+      "por_fase": {
+        "0": 0.2449,
+        "1": 0.2162,
+        "2": 0.2703,
+        "3": 0.2559,
+        "4": 0.3478,
+        "5": 0.38,
+        "6": 0.56,
+        "7": 0.4865
+      }
+    }
+  }
+}

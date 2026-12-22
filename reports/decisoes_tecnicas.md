@@ -1,0 +1,109 @@
+# Decisões técnicas
+
+Formato: problema, alternativas, decisão e evidência. Números de
+`reports/analise_alvo.json`.
+
+## D1. Alvo: Pedra Quartzo no ano seguinte
+
+- **Problema:** o enunciado pede um alvo observável, bem definido e com exemplos suficientes, e sugere investigar o Ponto de Virada.
+- **Alternativas:** H1a Quartzo em t+1; H1b queda de Pedra; H1c Quartzo ou queda; H2 Ponto de Virada em t+1; H3 INDE em t+1 (regressão).
+- **Decisão:** H1a, `alvo_quartzo_t1`.
+- **Evidência:**
+  - 123 positivos no treino e 100 no teste; o critério fixado antes da medição era 100 e 40.
+  - Cortes fixos de Pedra (6, 7 e 8) nos três anos-alvo.
+  - H2 sem nenhum rótulo em 2023, 2024 e 2025.
+  - H1b dominada por regressão à média: 91 das 247 quedas de 2024→2025 vieram de Topázio.
+  - A regra de persistência tem recall de só 25% a 33%, então há espaço real para um modelo.
+
+## D2. Ligação 2024→2025 por chave determinística
+
+- **Problema:** os RAs foram renumerados em 2025. Só 6,3% dos 621 RAs coincidentes têm o mesmo ano de nascimento.
+- **Alternativas:**
+  - ignorar 2025;
+  - ligar pelo RA, o que juntaria estudantes diferentes;
+  - ligação probabilística;
+  - chave determinística com pares únicos.
+- **Decisão:** chave data de nascimento + gênero + INDE 2024 (a aba 2025 traz o INDE 2024 de cada estudante), aceitando só pares únicos dos dois lados.
+- **Evidência:**
+  - 752 de 754 ligados.
+  - Ano de ingresso, que não está na chave, confere em 99,7%.
+  - Pedra 2024 confere em 100%.
+  - Nenhuma fase regride.
+
+## D3. População: estudantes em fase escolar com ligação consistente
+
+- **Problema:** universitários e formados têm outra fórmula de INDE; há pares com cadastro divergente.
+- **Decisão:** fase equivalente de 0 a 7 em t, INDE presente em t, Pedra presente em t+1, e ano de nascimento e gênero iguais entre t e t+1.
+- **Evidência:** funil de 2.117 para 1.980 pares; 20 pares descartados por cadastro divergente.
+
+## D4. Validação fora do tempo com folds agrupados por estudante
+
+- **Problema:** evitar resultado otimista e respeitar a estrutura temporal e por estudante.
+- **Alternativas:** split aleatório; k-fold simples; split temporal.
+- **Decisão:**
+  - treino em 2022→2023 e 2023→2024;
+  - teste único em 2024→2025;
+  - `StratifiedGroupKFold` por estudante dentro do treino.
+- **Evidência:** o teste em 2025 tem prevalência maior (13,3%) e queda média de 0,22 no INDE, o que permite medir a generalização para um ano que mudou.
+
+## D5. Fase harmonizada na estrutura 2022 a 2024
+
+- **Problema:** as fases foram renumeradas em 2025 (por exemplo, a Fase 1 de 2024 virou Fase 2).
+- **Decisão:** converter a fase de 2025 para a estrutura antiga pelo mapa oficial do documento PEDE 2025 (`FASE_2025_PARA_ANTIGA` em `src/passos_magicos/data.py`).
+- **Evidência:** nenhuma fase regride nos 752 pares de 2024→2025 depois da conversão.
+
+## D6. Lógica de dados em pandas, compartilhada entre local, Databricks e serving
+
+- **Problema:** a mesma transformação precisa rodar no desenvolvimento local, nos notebooks do Databricks e na inferência, sem divergência entre treino e produção.
+- **Alternativas:**
+  - reescrever tudo em PySpark;
+  - manter duas implementações (Spark e pandas);
+  - uma implementação em pandas, com Spark só para leitura e gravação Delta.
+- **Decisão:** uma implementação em pandas no pacote `passos_magicos`. O Spark lê e grava as tabelas Delta.
+- **Evidência:** a base inteira tem 4.092 linhas (estudante-ano), então pandas cabe com folga no serverless. Os mesmos testes cobrem os três caminhos.
+
+## D7. Conjunto de features e exclusões
+
+- **Problema:** escolher entradas disponíveis no momento da previsão e estáveis entre anos.
+- **Decisão:** 21 features do ano t (`config/features.yaml`, versão 1). Ficaram fora:
+  - `n_avaliacoes`;
+  - gênero (usado só na auditoria);
+  - ano;
+  - identificadores;
+  - campos que só existem em 2022.
+
+  A instituição entra apenas como `escola_publica`.
+- **Evidência:**
+  - `n_avaliacoes` mudou de estrutura: 2 a 4 em 2022 e 2023; 127 zeros em 2024; 6 para os 1.032 alunos com valor em 2025. Seria drift disfarçado de sinal.
+  - As categorias de instituição passam de 3 (2022) para até 8 nos anos seguintes; a distinção pública ou não é a única estável.
+  - A cobertura de `inde_ano_anterior` é de 35,1% no treino e 66,2% no teste. Por isso, a modelagem fará uma ablação com e sem as features de histórico.
+
+## D8. Política de qualidade: quarentena para erro crítico, correção só determinística
+
+- **Problema:** decidir o que bloquear, o que corrigir e o que apenas registrar.
+- **Decisão:**
+  - violação de tipo, chave, domínio ou faixa vai para a quarentena, e o pipeline para se ela passar de 5%;
+  - valores até 0,01 acima de 10 são limitados a 10;
+  - divergências de fórmula são registradas sem alterar o dado oficial.
+- **Evidência:**
+  - 0 linhas em quarentena;
+  - 122 IAA (2024) e 26 IPV (2023) limitados;
+  - 47 INDE de 2023 divergentes da fórmula, mantidos;
+  - IAN 100% coerente com a regra da defasagem.
+
+## D9. Quality gate congelado antes do treino, com regra de promoção explícita
+
+- **Problema:** o enunciado exige critérios definidos previamente e proíbe escolher o modelo de maior resultado por conveniência.
+- **Alternativas:**
+  - limites absolutos fixos, como os da proposta inicial (recall de pelo menos 0,70);
+  - limites relativos à prevalência;
+  - só comparar candidato e baseline.
+- **Decisão:** `config/quality_gate.yaml` versão 1, commitado com a tag `gate-v1` antes de qualquer run de treino.
+  - Sete critérios absolutos (A1 a A7), com limites relativos à prevalência do teste.
+  - Um critério de superioridade (S1) com IC pareado.
+  - Política de promoção: candidato com superioridade, senão a regressão logística, senão nenhum.
+- **Evidência:**
+  - A prevalência real (10,0% no treino e 13,3% no teste) só ficou conhecida depois da EDA; limites relativos evitam um gate trivial ou impossível.
+  - Com 100 positivos no teste, um ganho só conta se o IC pareado for positivo.
+  - O caminho de fallback garante que, sem ganho estatístico, vai para produção o modelo mais simples que passa nos critérios absolutos.
+  - Nove testes cobrem aprovação, fallback, reprovação total, métrica ausente e limites exatos (`tests/test_gate.py`).

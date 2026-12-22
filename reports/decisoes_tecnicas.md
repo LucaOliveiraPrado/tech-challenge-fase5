@@ -258,4 +258,4 @@ Formato: problema, alternativas, decisão e evidência. Números de
 - **Evidência:**
   - 128 testes passando localmente, dos quais 35 são cenários BDD;
   - `preparar_workspace.py` rodado no workspace atual: tudo já existia e nada foi alterado;
-  - o CI só roda depois do push da branch.
+  - o CI roda a cada push e pull request; os mesmos passos também passaram em um clone limpo, com o ambiente instalado do zero.

@@ -233,8 +233,8 @@ Operação e monitoramento (`reports/operacao.json`):
 | 06. Deploy e inferência | seção 4, [docs/deploy_e_consumo.md](docs/deploy_e_consumo.md), `reports/smoke_test_endpoint.json` |
 | 07. Aplicação ou cliente de consumo | [app/](app/), [scripts/cliente_inferencia.py](scripts/cliente_inferencia.py) |
 | 08. Monitoramento e governança | [docs/monitoring_plan.md](docs/monitoring_plan.md), [docs/model_card.md](docs/model_card.md), `reports/operacao.json` |
-| 09. Relatório técnico e apresentação | PDF publicado na release do projeto |
-| 10. Vídeo demonstrativo | vídeo publicado na release do projeto |
+| 09. Relatório técnico e apresentação | [Apresentacao_Datathon_Fase5.pdf](https://github.com/LucaOliveiraPrado/tech-challenge-fase5/releases/download/v1.0/Apresentacao_Datathon_Fase5.pdf), na [release v1.0](https://github.com/LucaOliveiraPrado/tech-challenge-fase5/releases/tag/v1.0) |
+| 10. Vídeo demonstrativo | [Video_Datathon_Fase5.mp4](https://github.com/LucaOliveiraPrado/tech-challenge-fase5/releases/download/v1.0/Video_Datathon_Fase5.mp4), na [release v1.0](https://github.com/LucaOliveiraPrado/tech-challenge-fase5/releases/tag/v1.0); roteiro em [reports/roteiro_video.md](reports/roteiro_video.md) |
 
 Todas as decisões técnicas, com problema, alternativas, decisão e evidência, estão em
 [reports/decisoes_tecnicas.md](reports/decisoes_tecnicas.md) (D1 a D20). O plano de trabalho

@@ -1,0 +1,262 @@
+{
+  "aviso": "Sinal de apoio para planejar acompanhamento pedagógico. Não é diagnóstico nem decisão sobre o estudante e deve ser lido junto com a avaliação da equipe.",
+  "campos": {
+    "fase": {
+      "tipo": "inteiro",
+      "obrigatorio": true,
+      "minimo": 0,
+      "maximo": 9,
+      "descricao": "fase na estrutura 2022 a 2024 (0 = Alfa, 7 = 3º EM)"
+    },
+    "idade": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": 5,
+      "maximo": 30,
+      "descricao": "idade em anos"
+    },
+    "anos_no_programa": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": 0,
+      "maximo": 30,
+      "descricao": "anos desde o ingresso na associação"
+    },
+    "escola_publica": {
+      "tipo": "binario",
+      "obrigatorio": false,
+      "minimo": 0,
+      "maximo": 1,
+      "descricao": "1 se estuda em escola pública"
+    },
+    "inde": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "INDE do ano t"
+    },
+    "pedra": {
+      "tipo": "pedra",
+      "obrigatorio": true,
+      "minimo": null,
+      "maximo": null,
+      "descricao": "Pedra do ano t: Quartzo, Ágata, Ametista ou Topázio"
+    },
+    "iaa": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "autoavaliação"
+    },
+    "ieg": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "engajamento"
+    },
+    "ips": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "psicossocial"
+    },
+    "ipp": {
+      "tipo": "numero",
+      "obrigatorio": false,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "psicopedagógico"
+    },
+    "ida": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "desempenho acadêmico"
+    },
+    "ipv": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "ponto de virada"
+    },
+    "ian": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "adequação de nível"
+    },
+    "mat": {
+      "tipo": "numero",
+      "obrigatorio": false,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "nota de matemática"
+    },
+    "por": {
+      "tipo": "numero",
+      "obrigatorio": false,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "nota de português"
+    },
+    "ing": {
+      "tipo": "numero",
+      "obrigatorio": false,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "nota de inglês"
+    },
+    "defasagem": {
+      "tipo": "numero",
+      "obrigatorio": true,
+      "minimo": -8,
+      "maximo": 5,
+      "descricao": "fase efetiva menos fase ideal"
+    },
+    "inde_ano_anterior": {
+      "tipo": "numero",
+      "obrigatorio": false,
+      "minimo": 0,
+      "maximo": 10,
+      "descricao": "INDE do ano t-1"
+    },
+    "pedra_ano_anterior": {
+      "tipo": "pedra",
+      "obrigatorio": false,
+      "minimo": null,
+      "maximo": null,
+      "descricao": "Pedra do ano t-1"
+    }
+  },
+  "pedras": [
+    "Quartzo",
+    "Ágata",
+    "Ametista",
+    "Topázio"
+  ],
+  "perfis_sinteticos": {
+    "Intermediário": {
+      "fase": 3,
+      "idade": 12,
+      "anos_no_programa": 2,
+      "escola_publica": 1,
+      "inde": 6.4,
+      "pedra": "Ágata",
+      "iaa": 8.0,
+      "ieg": 6.0,
+      "ips": 6.5,
+      "ipp": 6.8,
+      "ida": 5.2,
+      "ipv": 6.1,
+      "ian": 5.0,
+      "mat": 5.0,
+      "por": 5.5,
+      "ing": null,
+      "defasagem": -1,
+      "inde_ano_anterior": 6.9,
+      "pedra_ano_anterior": "Ágata"
+    },
+    "Atenção maior": {
+      "fase": 3,
+      "idade": 13,
+      "anos_no_programa": 2,
+      "escola_publica": 1,
+      "inde": 5.1,
+      "pedra": "Quartzo",
+      "iaa": 8.0,
+      "ieg": 4.0,
+      "ips": 6.5,
+      "ipp": 6.8,
+      "ida": 3.2,
+      "ipv": 5.0,
+      "ian": 2.5,
+      "mat": 3.0,
+      "por": 3.5,
+      "ing": null,
+      "defasagem": -3,
+      "inde_ano_anterior": 5.8,
+      "pedra_ano_anterior": "Quartzo"
+    },
+    "Trajetória estável": {
+      "fase": 3,
+      "idade": 11,
+      "anos_no_programa": 3,
+      "escola_publica": 1,
+      "inde": 8.7,
+      "pedra": "Topázio",
+      "iaa": 8.0,
+      "ieg": 9.5,
+      "ips": 6.5,
+      "ipp": 6.8,
+      "ida": 8.9,
+      "ipv": 8.6,
+      "ian": 10.0,
+      "mat": 9.0,
+      "por": 8.8,
+      "ing": null,
+      "defasagem": 0,
+      "inde_ano_anterior": 8.4,
+      "pedra_ano_anterior": "Topázio"
+    }
+  },
+  "rotulos_features": {
+    "iaa": "autoavaliação (IAA)",
+    "ieg": "engajamento (IEG)",
+    "ips": "psicossocial (IPS)",
+    "ipp": "psicopedagógico (IPP)",
+    "ida": "desempenho acadêmico (IDA)",
+    "ipv": "ponto de virada (IPV)",
+    "ian": "adequação de nível (IAN)",
+    "inde": "INDE atual",
+    "pedra_ord": "Pedra atual",
+    "mat": "nota de matemática",
+    "por": "nota de português",
+    "ing": "nota de inglês",
+    "defasagem": "defasagem",
+    "fase_equiv": "fase",
+    "idade": "idade",
+    "anos_no_programa": "anos no programa",
+    "inde_ano_anterior": "INDE do ano anterior",
+    "pedra_ano_anterior_ord": "Pedra do ano anterior",
+    "delta_inde": "variação do INDE",
+    "escola_publica": "escola pública",
+    "tem_historico": "histórico no programa"
+  },
+  "log": {
+    "colunas": [
+      "id_chamada",
+      "registrado_em",
+      "origem",
+      "endpoint",
+      "modelo",
+      "status_http",
+      "latencia_ms",
+      "registro_indice",
+      "entrada_json",
+      "probabilidade_risco",
+      "faixa_risco",
+      "erro"
+    ],
+    "tipos_sql": {
+      "id_chamada": "STRING",
+      "registrado_em": "TIMESTAMP",
+      "origem": "STRING",
+      "endpoint": "STRING",
+      "modelo": "STRING",
+      "status_http": "BIGINT",
+      "latencia_ms": "DOUBLE",
+      "registro_indice": "BIGINT",
+      "entrada_json": "STRING",
+      "probabilidade_risco": "DOUBLE",
+      "faixa_risco": "STRING",
+      "erro": "STRING"
+    }
+  }
+}

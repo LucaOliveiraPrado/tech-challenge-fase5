@@ -5,7 +5,39 @@ Versão 0.4, 12/12/2026. Status:
 - base baixada em `data/raw/` (fonte oficial: github.com/FIAP/Pos_Tech_DTAT, pasta "Fase 5/Datathon");
 - **alvo decidido (D1: Pedra Quartzo em t+1)**, ver `docs/problema_e_alvo.md`;
 - F1 concluída; F3 e F4 implementadas e testadas localmente (`docs/transformacoes.md`), faltando levar para tabelas Delta;
-- aguardando conta Databricks.
+- F10 (gate) congelado na tag `gate-v1`; módulos de avaliação e treino prontos e testados com dados sintéticos;
+- **F0 concluída**: workspace Free Edition criado, CLI autenticado, matriz em `docs/ambiente_databricks.md`;
+- **M2 concluído (esqueleto ponta a ponta)**: pipeline bronze/silver/gold como job do bundle, modelo versão 1 no Unity Catalog, endpoint `radar-apoio-pedagogico` servindo, 9 de 9 casos do cliente conforme (`docs/deploy_e_consumo.md`);
+- **M3 concluído (run oficial)**:
+  - gate v2 (D15);
+  - 12 modelos comparados e teste avaliado uma vez;
+  - nenhuma versão aprovada: a B2, com PR-AUC 0,582, reprovou em A2 e A5;
+  - endpoint em modo sombra (D16) e gate v3 pré-registrado (D17);
+  - resultados em `docs/avaliacao_e_gate.md` e `docs/model_card.md`;
+- **M4 concluído (consumo e monitoramento)**:
+  - lote de 2025 em modo sombra;
+  - log de inferências próprio, com lote, App e cliente gravando (D18);
+  - App no Databricks Apps, testado no navegador (D19);
+  - monitoramento com drift real e simulado (D20);
+  - `docs/monitoring_plan.md`;
+- **M5 concluído (reprodutibilidade e documentação)**:
+  - cenários BDD executáveis em `tests/features/` (pytest-bdd);
+  - CI no GitHub Actions com ruff, pytest, conferência do README e gitleaks (D21);
+  - README com mapas requisito → evidência e entregável → evidência, tabelas geradas de `reports/*.json` e passo a passo;
+  - `docs/architecture.md`, `requirements.txt` e `scripts/databricks/preparar_workspace.py`;
+  - o job `pipeline_completo` com dois comandos não foi criado: rodar o treino oficial de novo registraria novas versões, então o README lista os jobs em sequência;
+  - CI no GitHub em cada push e pull request;
+- **M6 concluído (apresentação e vídeo, aprovado pelo usuário em 2026-12-16)**:
+  - roteiro em `reports/roteiro_video.md`: 15 blocos e 583 palavras, perto de 3:45 no ritmo da gravação da Fase 4;
+  - apresentação de 16 slides (problema, arquitetura, escolhas técnicas, avaliação, deploy, riscos e próximos passos), exportável em PDF;
+  - voz gravada pelo usuário em 15 blocos, tratada (cliques de teclado removidos pelo detector de voz, 3 tentativas erradas cortadas, pausas pela pontuação, volume em -16 LUFS) e conferida por transcrição;
+  - vídeo montado com 4:21: animações rápidas que começam antes da fala, 2,5 s de leitura depois da última animação de cada cena, slides animados e telas reais da Databricks (job, MLflow, Unity Catalog, endpoint, App e monitoramento) com zoom, realce e cursor, e dados pessoais borrados;
+  - scripts de montagem em `scripts/video/`, para remontar se alguma fala for regravada;
+  - PDF da apresentação (17 slides) gerado localmente a partir do deck;
+- **M7 em andamento (entrega)**:
+  - pacote em `entregavel/` (fora do git): vídeo, PDF e rascunho do TXT com link e minuto do vídeo para cada entregável;
+  - PR para `develop`, release para `main` e release `v1.0` com o vídeo e o PDF;
+  - o envio do TXT no FIAP ON é do aluno.
 
 > Este documento é o contrato de trabalho do projeto. Cada etapa vira uma
 > **Funcionalidade** com cenários Dado/Quando/Então que funcionam como critério
@@ -588,7 +620,7 @@ gate ganhou uma regra explícita de promoção.
 | A3 | Precisão útil | precisão no threshold de pelo menos 1,5 vez a prevalência |
 | A4 | Calibração | Brier skill score positivo (melhor que a prevalência constante) |
 | A5 | Equidade | menor recall entre segmentos com pelo menos 10 positivos no teste de pelo menos 0,50 |
-| A6 | Estabilidade | desvio padrão da PR-AUC entre folds de no máximo 0,08 |
+| A6 | Estabilidade (v2) | desvio padrão da PR-AUC média entre 5 repetições da validação cruzada de no máximo 0,03. No v1 era o desvio entre folds de no máximo 0,08, trocado na D15 porque media o sorteio dos folds |
 | A7 | Contrato | testes de assinatura e de entrada inválida aprovados |
 | S1 | Superioridade | ganho de PR-AUC de pelo menos 0,02 sobre o melhor entre B1b e B2, com IC 95% pareado acima de zero |
 

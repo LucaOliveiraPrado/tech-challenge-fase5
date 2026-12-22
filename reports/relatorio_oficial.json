@@ -1,0 +1,1399 @@
+{
+  "versao_gate": 2,
+  "versao_features": 1,
+  "conjuntos": {
+    "treino": {
+      "linhas": 1228,
+      "positivos": 123,
+      "transicoes": [
+        "2022->2023",
+        "2023->2024"
+      ]
+    },
+    "teste": {
+      "linhas": 752,
+      "positivos": 100,
+      "transicoes": [
+        "2024->2025"
+      ]
+    }
+  },
+  "cv": {
+    "B0_prevalencia": {
+      "pr_auc_media": 0.1001496069188836,
+      "pr_auc_desvio_folds": 0.013132085465537817,
+      "pr_auc_folds": [
+        0.10756972111553785,
+        0.102880658436214,
+        0.07723577235772358,
+        0.10330578512396695,
+        0.10975609756097561
+      ]
+    },
+    "B1a_persistencia": {
+      "pr_auc_media": 0.18833610426970263,
+      "pr_auc_desvio_folds": 0.04957445144431839,
+      "pr_auc_folds": [
+        0.21513076235363554,
+        0.16818930041152264,
+        0.1227000427899016,
+        0.1813695395513577,
+        0.25429087624209573
+      ]
+    },
+    "B1b_menor_inde": {
+      "pr_auc_media": 0.3881868377561686,
+      "pr_auc_desvio_folds": 0.07214647338108784,
+      "pr_auc_folds": [
+        0.4046459156914971,
+        0.3799892604148331,
+        0.29441406616134363,
+        0.3675668804076823,
+        0.49431806610548656
+      ]
+    },
+    "B2_logistica": {
+      "pr_auc_media": 0.4440358060522067,
+      "pr_auc_desvio_folds": 0.1305902850131566,
+      "pr_auc_folds": [
+        0.5296265045153855,
+        0.5576634432775048,
+        0.23846464547321874,
+        0.39383337764917126,
+        0.500591059345753
+      ]
+    },
+    "C1_rf_folha5_proflivre": {
+      "pr_auc_media": 0.4008784639414856,
+      "pr_auc_desvio_folds": 0.08840998332501107,
+      "pr_auc_folds": [
+        0.4416174626490673,
+        0.4651655167561314,
+        0.25896957292156636,
+        0.3710782825787595,
+        0.467561484801903
+      ]
+    },
+    "C1_rf_folha5_prof6": {
+      "pr_auc_media": 0.4060230110049914,
+      "pr_auc_desvio_folds": 0.08547845144652164,
+      "pr_auc_folds": [
+        0.45860973611613237,
+        0.45762712745556755,
+        0.2675567240223831,
+        0.3782296840722791,
+        0.46809178335859475
+      ]
+    },
+    "C1_rf_folha20_proflivre": {
+      "pr_auc_media": 0.39743625086625933,
+      "pr_auc_desvio_folds": 0.10093396086571194,
+      "pr_auc_folds": [
+        0.41479244849404195,
+        0.43700935407810176,
+        0.2498812581927737,
+        0.3621128584743524,
+        0.5233853350920268
+      ]
+    },
+    "C1_rf_folha20_prof6": {
+      "pr_auc_media": 0.3969273192475118,
+      "pr_auc_desvio_folds": 0.10118214183971722,
+      "pr_auc_folds": [
+        0.41425188213759806,
+        0.43580661027680623,
+        0.24907626977688596,
+        0.36188056861579787,
+        0.5236212654304707
+      ]
+    },
+    "C2_hgb_taxa0.03_nos7": {
+      "pr_auc_media": 0.3579976919149081,
+      "pr_auc_desvio_folds": 0.09271525502620849,
+      "pr_auc_folds": [
+        0.3292924628821715,
+        0.4200174510326301,
+        0.22097691770676658,
+        0.35711634581858637,
+        0.4625852821343858
+      ]
+    },
+    "C2_hgb_taxa0.03_nos15": {
+      "pr_auc_media": 0.36056186806388724,
+      "pr_auc_desvio_folds": 0.09295526092792301,
+      "pr_auc_folds": [
+        0.32166748999960293,
+        0.41551203457548863,
+        0.2188486878224083,
+        0.3913522027228899,
+        0.45542892519904626
+      ]
+    },
+    "C2_hgb_taxa0.1_nos7": {
+      "pr_auc_media": 0.35261387518011367,
+      "pr_auc_desvio_folds": 0.08982920909703042,
+      "pr_auc_folds": [
+        0.3250965980107672,
+        0.3708812447125403,
+        0.2229292366860114,
+        0.37351809449135254,
+        0.47064420199989676
+      ]
+    },
+    "C2_hgb_taxa0.1_nos15": {
+      "pr_auc_media": 0.36329393109291364,
+      "pr_auc_desvio_folds": 0.0933743876602093,
+      "pr_auc_folds": [
+        0.31982579091175717,
+        0.4352717327971932,
+        0.2235744316543155,
+        0.3864992405875618,
+        0.4512984595137403
+      ]
+    }
+  },
+  "candidato": "C1_rf_folha5_prof6",
+  "melhor_referencia": "B2_logistica",
+  "ganho_sobre_referencia": {
+    "diferenca": -0.054928622064187915,
+    "ic_inferior": -0.094148274135148,
+    "ic_superior": -0.014541484070007153
+  },
+  "teste": {
+    "B0_prevalencia": {
+      "ordenacao": {
+        "prevalencia": 0.13297872340425532,
+        "pr_auc": 0.13297872340425532,
+        "roc_auc": 0.5,
+        "brier": 0.11637226299370408,
+        "brier_skill_score": -0.009340187300485248
+      },
+      "threshold": {
+        "threshold": 1.000000001,
+        "sinalizados": 0,
+        "precisao": 0.0,
+        "recall": 0.0,
+        "f2": 0.0,
+        "vp": 0,
+        "fp": 0,
+        "fn": 100,
+        "vn": 652
+      },
+      "recall_em_k": {
+        "25": {
+          "em_risco_no_top_k": 1,
+          "recall": 0.01,
+          "precisao": 0.04
+        },
+        "50": {
+          "em_risco_no_top_k": 1,
+          "recall": 0.01,
+          "precisao": 0.02
+        },
+        "100": {
+          "em_risco_no_top_k": 5,
+          "recall": 0.05,
+          "precisao": 0.05
+        }
+      },
+      "segmentos": {
+        "auditoria_genero": {
+          "feminino": {
+            "exemplos": 408,
+            "positivos": 44,
+            "recall": 0.0,
+            "precisao": 0.0
+          },
+          "masculino": {
+            "exemplos": 344,
+            "positivos": 56,
+            "recall": 0.0,
+            "precisao": 0.0
+          }
+        },
+        "escola_publica": {
+          "nao_publica": {
+            "exemplos": 102,
+            "positivos": 2,
+            "amostra_insuficiente": true
+          },
+          "publica": {
+            "exemplos": 650,
+            "positivos": 98,
+            "recall": 0.0,
+            "precisao": 0.0
+          }
+        },
+        "faixa_fase": {
+          "alfa_a_fase2": {
+            "exemplos": 428,
+            "positivos": 76,
+            "recall": 0.0,
+            "precisao": 0.0
+          },
+          "fase3_e_4": {
+            "exemplos": 232,
+            "positivos": 20,
+            "recall": 0.0,
+            "precisao": 0.0
+          },
+          "fase5_a_7": {
+            "exemplos": 92,
+            "positivos": 4,
+            "amostra_insuficiente": true
+          }
+        }
+      },
+      "menor_recall_segmento": 0.0,
+      "calibracao": [
+        {
+          "faixa": "0.1-0.2",
+          "n": 752,
+          "prob_media": 0.1001628664495114,
+          "taxa_real": 0.13297872340425532
+        }
+      ],
+      "ic_pr_auc": {
+        "estimativa": 0.13297872340425532,
+        "ic_inferior": 0.11037234042553191,
+        "ic_superior": 0.15824468085106383
+      },
+      "nao_vistos": {
+        "estudantes": 254,
+        "positivos": 30,
+        "prevalencia": 0.11811023622047244,
+        "pr_auc": 0.11811023622047244,
+        "roc_auc": 0.5,
+        "brier": 0.10448231640211222,
+        "brier_skill_score": -0.003092429315278533
+      },
+      "threshold_escolhido": {
+        "threshold": 1.000000001,
+        "custo": 369.0,
+        "fp": 0,
+        "fn": 123
+      },
+      "sensibilidade_threshold": {
+        "1": {
+          "threshold": 1.000000001,
+          "custo": 123.0,
+          "fp": 0,
+          "fn": 123
+        },
+        "2": {
+          "threshold": 1.000000001,
+          "custo": 246.0,
+          "fp": 0,
+          "fn": 123
+        },
+        "3": {
+          "threshold": 1.000000001,
+          "custo": 369.0,
+          "fp": 0,
+          "fn": 123
+        },
+        "5": {
+          "threshold": 1.000000001,
+          "custo": 615.0,
+          "fp": 0,
+          "fn": 123
+        }
+      }
+    },
+    "B1a_persistencia": {
+      "ordenacao": {
+        "prevalencia": 0.13297872340425532,
+        "pr_auc": 0.28555125725338487,
+        "roc_auc": 0.6334969325153375,
+        "brier": 0.11436170212765957,
+        "brier_skill_score": 0.008098159509202452
+      },
+      "threshold": {
+        "threshold": 1.0,
+        "sinalizados": 44,
+        "precisao": 0.6590909090909091,
+        "recall": 0.29,
+        "f2": 0.32657657657657657,
+        "vp": 29,
+        "fp": 15,
+        "fn": 71,
+        "vn": 637
+      },
+      "recall_em_k": {
+        "25": {
+          "em_risco_no_top_k": 16,
+          "recall": 0.16,
+          "precisao": 0.64
+        },
+        "50": {
+          "em_risco_no_top_k": 29,
+          "recall": 0.29,
+          "precisao": 0.58
+        },
+        "100": {
+          "em_risco_no_top_k": 31,
+          "recall": 0.31,
+          "precisao": 0.31
+        }
+      },
+      "segmentos": {
+        "auditoria_genero": {
+          "feminino": {
+            "exemplos": 408,
+            "positivos": 44,
+            "recall": 0.2727272727272727,
+            "precisao": 0.631578947368421
+          },
+          "masculino": {
+            "exemplos": 344,
+            "positivos": 56,
+            "recall": 0.30357142857142855,
+            "precisao": 0.68
+          }
+        },
+        "escola_publica": {
+          "nao_publica": {
+            "exemplos": 102,
+            "positivos": 2,
+            "amostra_insuficiente": true
+          },
+          "publica": {
+            "exemplos": 650,
+            "positivos": 98,
+            "recall": 0.2857142857142857,
+            "precisao": 0.6829268292682927
+          }
+        },
+        "faixa_fase": {
+          "alfa_a_fase2": {
+            "exemplos": 428,
+            "positivos": 76,
+            "recall": 0.27631578947368424,
+            "precisao": 0.9130434782608695
+          },
+          "fase3_e_4": {
+            "exemplos": 232,
+            "positivos": 20,
+            "recall": 0.35,
+            "precisao": 0.4117647058823529
+          },
+          "fase5_a_7": {
+            "exemplos": 92,
+            "positivos": 4,
+            "amostra_insuficiente": true
+          }
+        }
+      },
+      "menor_recall_segmento": 0.2727272727272727,
+      "calibracao": [
+        {
+          "faixa": "0.0-0.1",
+          "n": 708,
+          "prob_media": 0.0,
+          "taxa_real": 0.10028248587570622
+        },
+        {
+          "faixa": "0.9-1.0",
+          "n": 44,
+          "prob_media": 1.0,
+          "taxa_real": 0.6590909090909091
+        }
+      ],
+      "ic_pr_auc": {
+        "estimativa": 0.28555125725338487,
+        "ic_inferior": 0.21334097576725994,
+        "ic_superior": 0.37040321040936147
+      },
+      "nao_vistos": {
+        "estudantes": 254,
+        "positivos": 30,
+        "prevalencia": 0.11811023622047244,
+        "pr_auc": 0.22666229221347334,
+        "roc_auc": 0.6055059523809524,
+        "brier": 0.11023622047244094,
+        "brier_skill_score": -0.05833333333333335
+      },
+      "threshold_escolhido": {
+        "threshold": 1.0,
+        "custo": 316.0,
+        "fp": 52,
+        "fn": 88
+      },
+      "sensibilidade_threshold": {
+        "1": {
+          "threshold": 1.000000001,
+          "custo": 123.0,
+          "fp": 0,
+          "fn": 123
+        },
+        "2": {
+          "threshold": 1.0,
+          "custo": 228.0,
+          "fp": 52,
+          "fn": 88
+        },
+        "3": {
+          "threshold": 1.0,
+          "custo": 316.0,
+          "fp": 52,
+          "fn": 88
+        },
+        "5": {
+          "threshold": 1.0,
+          "custo": 492.0,
+          "fp": 52,
+          "fn": 88
+        }
+      }
+    },
+    "B1b_menor_inde": {
+      "ordenacao": {
+        "prevalencia": 0.13297872340425532,
+        "pr_auc": 0.5293486335674831,
+        "roc_auc": 0.871441717791411,
+        "brier": 0.10449415879222233,
+        "brier_skill_score": 0.09368305561906598
+      },
+      "threshold": {
+        "threshold": 0.3656,
+        "sinalizados": 69,
+        "precisao": 0.5797101449275363,
+        "recall": 0.4,
+        "f2": 0.42643923240938164,
+        "vp": 40,
+        "fp": 29,
+        "fn": 60,
+        "vn": 623
+      },
+      "recall_em_k": {
+        "25": {
+          "em_risco_no_top_k": 18,
+          "recall": 0.18,
+          "precisao": 0.72
+        },
+        "50": {
+          "em_risco_no_top_k": 33,
+          "recall": 0.33,
+          "precisao": 0.66
+        },
+        "100": {
+          "em_risco_no_top_k": 54,
+          "recall": 0.54,
+          "precisao": 0.54
+        }
+      },
+      "segmentos": {
+        "auditoria_genero": {
+          "feminino": {
+            "exemplos": 408,
+            "positivos": 44,
+            "recall": 0.38636363636363635,
+            "precisao": 0.5483870967741935
+          },
+          "masculino": {
+            "exemplos": 344,
+            "positivos": 56,
+            "recall": 0.4107142857142857,
+            "precisao": 0.6052631578947368
+          }
+        },
+        "escola_publica": {
+          "nao_publica": {
+            "exemplos": 102,
+            "positivos": 2,
+            "amostra_insuficiente": true
+          },
+          "publica": {
+            "exemplos": 650,
+            "positivos": 98,
+            "recall": 0.3979591836734694,
+            "precisao": 0.5909090909090909
+          }
+        },
+        "faixa_fase": {
+          "alfa_a_fase2": {
+            "exemplos": 428,
+            "positivos": 76,
+            "recall": 0.3684210526315789,
+            "precisao": 0.7777777777777778
+          },
+          "fase3_e_4": {
+            "exemplos": 232,
+            "positivos": 20,
+            "recall": 0.5,
+            "precisao": 0.37037037037037035
+          },
+          "fase5_a_7": {
+            "exemplos": 92,
+            "positivos": 4,
+            "amostra_insuficiente": true
+          }
+        }
+      },
+      "menor_recall_segmento": 0.3684210526315789,
+      "calibracao": [
+        {
+          "faixa": "0.0-0.1",
+          "n": 20,
+          "prob_media": 0.07754598235599995,
+          "taxa_real": 0.0
+        },
+        {
+          "faixa": "0.1-0.2",
+          "n": 262,
+          "prob_media": 0.15723661384269713,
+          "taxa_real": 0.015267175572519083
+        },
+        {
+          "faixa": "0.2-0.3",
+          "n": 287,
+          "prob_media": 0.2445948443942044,
+          "taxa_real": 0.08013937282229965
+        },
+        {
+          "faixa": "0.3-0.4",
+          "n": 139,
+          "prob_media": 0.33841962333717024,
+          "taxa_real": 0.31654676258992803
+        },
+        {
+          "faixa": "0.4-0.5",
+          "n": 35,
+          "prob_media": 0.43866168379114284,
+          "taxa_real": 0.6571428571428571
+        },
+        {
+          "faixa": "0.5-0.6",
+          "n": 8,
+          "prob_media": 0.5360849380814167,
+          "taxa_real": 0.625
+        },
+        {
+          "faixa": "0.6-0.7",
+          "n": 1,
+          "prob_media": 0.62105222222,
+          "taxa_real": 1.0
+        }
+      ],
+      "ic_pr_auc": {
+        "estimativa": 0.5293486335674831,
+        "ic_inferior": 0.4378792679594759,
+        "ic_superior": 0.6323388006545926
+      },
+      "nao_vistos": {
+        "estudantes": 254,
+        "positivos": 30,
+        "prevalencia": 0.11811023622047244,
+        "pr_auc": 0.48354554015725354,
+        "roc_auc": 0.8602678571428571,
+        "brier": 0.1002253025257259,
+        "brier_skill_score": 0.037777437834861316
+      },
+      "threshold_escolhido": {
+        "threshold": 0.3656,
+        "custo": 284.0,
+        "fp": 89,
+        "fn": 65
+      },
+      "sensibilidade_threshold": {
+        "1": {
+          "threshold": 0.48200000000000004,
+          "custo": 119.0,
+          "fp": 6,
+          "fn": 113
+        },
+        "2": {
+          "threshold": 0.42808999999999997,
+          "custo": 217.0,
+          "fp": 27,
+          "fn": 95
+        },
+        "3": {
+          "threshold": 0.3656,
+          "custo": 284.0,
+          "fp": 89,
+          "fn": 65
+        },
+        "5": {
+          "threshold": 0.3310416667,
+          "custo": 405.0,
+          "fp": 180,
+          "fn": 45
+        }
+      }
+    },
+    "B2_logistica": {
+      "ordenacao": {
+        "prevalencia": 0.13297872340425532,
+        "pr_auc": 0.5817060280510199,
+        "roc_auc": 0.8684969325153374,
+        "brier": 0.0825495799451115,
+        "brier_skill_score": 0.2840166003484611
+      },
+      "threshold": {
+        "threshold": 0.22393200703592597,
+        "sinalizados": 102,
+        "precisao": 0.5098039215686274,
+        "recall": 0.52,
+        "f2": 0.5179282868525896,
+        "vp": 52,
+        "fp": 50,
+        "fn": 48,
+        "vn": 602
+      },
+      "recall_em_k": {
+        "25": {
+          "em_risco_no_top_k": 21,
+          "recall": 0.21,
+          "precisao": 0.84
+        },
+        "50": {
+          "em_risco_no_top_k": 32,
+          "recall": 0.32,
+          "precisao": 0.64
+        },
+        "100": {
+          "em_risco_no_top_k": 51,
+          "recall": 0.51,
+          "precisao": 0.51
+        }
+      },
+      "segmentos": {
+        "auditoria_genero": {
+          "feminino": {
+            "exemplos": 408,
+            "positivos": 44,
+            "recall": 0.45454545454545453,
+            "precisao": 0.5
+          },
+          "masculino": {
+            "exemplos": 344,
+            "positivos": 56,
+            "recall": 0.5714285714285714,
+            "precisao": 0.5161290322580645
+          }
+        },
+        "escola_publica": {
+          "nao_publica": {
+            "exemplos": 102,
+            "positivos": 2,
+            "amostra_insuficiente": true
+          },
+          "publica": {
+            "exemplos": 650,
+            "positivos": 98,
+            "recall": 0.5204081632653061,
+            "precisao": 0.51
+          }
+        },
+        "faixa_fase": {
+          "alfa_a_fase2": {
+            "exemplos": 428,
+            "positivos": 76,
+            "recall": 0.5263157894736842,
+            "precisao": 0.5882352941176471
+          },
+          "fase3_e_4": {
+            "exemplos": 232,
+            "positivos": 20,
+            "recall": 0.55,
+            "precisao": 0.3548387096774194
+          },
+          "fase5_a_7": {
+            "exemplos": 92,
+            "positivos": 4,
+            "amostra_insuficiente": true
+          }
+        }
+      },
+      "menor_recall_segmento": 0.45454545454545453,
+      "calibracao": [
+        {
+          "faixa": "0.0-0.1",
+          "n": 527,
+          "prob_media": 0.02989910940508565,
+          "taxa_real": 0.04174573055028463
+        },
+        {
+          "faixa": "0.1-0.2",
+          "n": 102,
+          "prob_media": 0.13530236171718554,
+          "taxa_real": 0.18627450980392157
+        },
+        {
+          "faixa": "0.2-0.3",
+          "n": 46,
+          "prob_media": 0.2370716845320307,
+          "taxa_real": 0.32608695652173914
+        },
+        {
+          "faixa": "0.3-0.4",
+          "n": 24,
+          "prob_media": 0.34613810367517583,
+          "taxa_real": 0.4166666666666667
+        },
+        {
+          "faixa": "0.4-0.5",
+          "n": 18,
+          "prob_media": 0.4536376891167643,
+          "taxa_real": 0.4444444444444444
+        },
+        {
+          "faixa": "0.5-0.6",
+          "n": 11,
+          "prob_media": 0.555767230304366,
+          "taxa_real": 0.5454545454545454
+        },
+        {
+          "faixa": "0.6-0.7",
+          "n": 8,
+          "prob_media": 0.6511300697629399,
+          "taxa_real": 0.5
+        },
+        {
+          "faixa": "0.7-0.8",
+          "n": 5,
+          "prob_media": 0.7373546757925875,
+          "taxa_real": 1.0
+        },
+        {
+          "faixa": "0.8-0.9",
+          "n": 4,
+          "prob_media": 0.8242132404138011,
+          "taxa_real": 1.0
+        },
+        {
+          "faixa": "0.9-1.0",
+          "n": 7,
+          "prob_media": 0.9509301005873858,
+          "taxa_real": 1.0
+        }
+      ],
+      "ic_pr_auc": {
+        "estimativa": 0.5817060280510199,
+        "ic_inferior": 0.4953041890802284,
+        "ic_superior": 0.6712949998830402
+      },
+      "nao_vistos": {
+        "estudantes": 254,
+        "positivos": 30,
+        "prevalencia": 0.11811023622047244,
+        "pr_auc": 0.47781004736217236,
+        "roc_auc": 0.8418154761904763,
+        "brier": 0.08110459616011323,
+        "brier_skill_score": 0.2213476003175796
+      },
+      "threshold_escolhido": {
+        "threshold": 0.22393200703592597,
+        "custo": 263.0,
+        "fp": 89,
+        "fn": 58
+      },
+      "sensibilidade_threshold": {
+        "1": {
+          "threshold": 0.5719235495033593,
+          "custo": 112.0,
+          "fp": 13,
+          "fn": 99
+        },
+        "2": {
+          "threshold": 0.42100995535644675,
+          "custo": 201.0,
+          "fp": 33,
+          "fn": 84
+        },
+        "3": {
+          "threshold": 0.22393200703592597,
+          "custo": 263.0,
+          "fp": 89,
+          "fn": 58
+        },
+        "5": {
+          "threshold": 0.15546117558999117,
+          "custo": 358.0,
+          "fp": 143,
+          "fn": 43
+        }
+      }
+    },
+    "C1_rf_folha5_prof6": {
+      "ordenacao": {
+        "prevalencia": 0.13297872340425532,
+        "pr_auc": 0.526777405986832,
+        "roc_auc": 0.8514110429447853,
+        "brier": 0.08870713171082818,
+        "brier_skill_score": 0.2306098495245371
+      },
+      "threshold": {
+        "threshold": 0.23954329494577017,
+        "sinalizados": 92,
+        "precisao": 0.5,
+        "recall": 0.46,
+        "f2": 0.46747967479674796,
+        "vp": 46,
+        "fp": 46,
+        "fn": 54,
+        "vn": 606
+      },
+      "recall_em_k": {
+        "25": {
+          "em_risco_no_top_k": 17,
+          "recall": 0.17,
+          "precisao": 0.68
+        },
+        "50": {
+          "em_risco_no_top_k": 29,
+          "recall": 0.29,
+          "precisao": 0.58
+        },
+        "100": {
+          "em_risco_no_top_k": 49,
+          "recall": 0.49,
+          "precisao": 0.49
+        }
+      },
+      "segmentos": {
+        "auditoria_genero": {
+          "feminino": {
+            "exemplos": 408,
+            "positivos": 44,
+            "recall": 0.4318181818181818,
+            "precisao": 0.5
+          },
+          "masculino": {
+            "exemplos": 344,
+            "positivos": 56,
+            "recall": 0.48214285714285715,
+            "precisao": 0.5
+          }
+        },
+        "escola_publica": {
+          "nao_publica": {
+            "exemplos": 102,
+            "positivos": 2,
+            "amostra_insuficiente": true
+          },
+          "publica": {
+            "exemplos": 650,
+            "positivos": 98,
+            "recall": 0.45918367346938777,
+            "precisao": 0.5056179775280899
+          }
+        },
+        "faixa_fase": {
+          "alfa_a_fase2": {
+            "exemplos": 428,
+            "positivos": 76,
+            "recall": 0.4342105263157895,
+            "precisao": 0.673469387755102
+          },
+          "fase3_e_4": {
+            "exemplos": 232,
+            "positivos": 20,
+            "recall": 0.55,
+            "precisao": 0.2972972972972973
+          },
+          "fase5_a_7": {
+            "exemplos": 92,
+            "positivos": 4,
+            "amostra_insuficiente": true
+          }
+        }
+      },
+      "menor_recall_segmento": 0.4318181818181818,
+      "calibracao": [
+        {
+          "faixa": "0.0-0.1",
+          "n": 492,
+          "prob_media": 0.03273779246811887,
+          "taxa_real": 0.026422764227642278
+        },
+        {
+          "faixa": "0.1-0.2",
+          "n": 142,
+          "prob_media": 0.14835953578147745,
+          "taxa_real": 0.22535211267605634
+        },
+        {
+          "faixa": "0.2-0.3",
+          "n": 51,
+          "prob_media": 0.2451455297471136,
+          "taxa_real": 0.35294117647058826
+        },
+        {
+          "faixa": "0.3-0.4",
+          "n": 27,
+          "prob_media": 0.34355153873357636,
+          "taxa_real": 0.4444444444444444
+        },
+        {
+          "faixa": "0.4-0.5",
+          "n": 24,
+          "prob_media": 0.446499626315949,
+          "taxa_real": 0.4583333333333333
+        },
+        {
+          "faixa": "0.5-0.6",
+          "n": 12,
+          "prob_media": 0.5407011368491076,
+          "taxa_real": 0.8333333333333334
+        },
+        {
+          "faixa": "0.6-0.7",
+          "n": 4,
+          "prob_media": 0.6488972670826096,
+          "taxa_real": 1.0
+        }
+      ],
+      "ic_pr_auc": {
+        "estimativa": 0.526777405986832,
+        "ic_inferior": 0.4418791851318192,
+        "ic_superior": 0.620929257023422
+      },
+      "nao_vistos": {
+        "estudantes": 254,
+        "positivos": 30,
+        "prevalencia": 0.11811023622047244,
+        "pr_auc": 0.45087767646297233,
+        "roc_auc": 0.8159226190476191,
+        "brier": 0.08543257814482491,
+        "brier_skill_score": 0.1797963970845946
+      },
+      "threshold_escolhido": {
+        "threshold": 0.23954329494577017,
+        "custo": 262.0,
+        "fp": 88,
+        "fn": 58
+      },
+      "sensibilidade_threshold": {
+        "1": {
+          "threshold": 0.4932491977531441,
+          "custo": 121.0,
+          "fp": 10,
+          "fn": 111
+        },
+        "2": {
+          "threshold": 0.25304846598796327,
+          "custo": 204.0,
+          "fp": 84,
+          "fn": 60
+        },
+        "3": {
+          "threshold": 0.23954329494577017,
+          "custo": 262.0,
+          "fp": 88,
+          "fn": 58
+        },
+        "5": {
+          "threshold": 0.23954329494577017,
+          "custo": 378.0,
+          "fp": 88,
+          "fn": 58
+        }
+      }
+    }
+  },
+  "estabilidade_A6": {
+    "C1_rf_folha5_prof6": {
+      "sementes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pr_auc_media_por_repeticao": [
+        0.39341446141518027,
+        0.3973238807702669,
+        0.3670424128542672,
+        0.369865774052348,
+        0.37957971680202074
+      ],
+      "desvio": 0.013605138112320475
+    },
+    "B2_logistica": {
+      "sementes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pr_auc_media_por_repeticao": [
+        0.451177154288689,
+        0.42538833178661106,
+        0.39436592613902466,
+        0.42658867219235647,
+        0.42668857791383896
+      ],
+      "desvio": 0.020180997381146034
+    }
+  },
+  "contrato_A7": {
+    "C1_rf_folha5_prof6": {
+      "aprovado": true,
+      "checagens": {
+        "valido_tem_probabilidade_entre_0_e_1": true,
+        "valido_tem_faixa_e_fatores": true,
+        "valido_tem_aviso": true,
+        "fora_da_faixa_gera_erro": true,
+        "pedra_invalida_gera_erro": true,
+        "obrigatorio_ausente_gera_erro": true,
+        "lote_misto_isola_o_invalido": true,
+        "assinatura_barra_texto_em_numero": true
+      }
+    },
+    "B2_logistica": {
+      "aprovado": true,
+      "checagens": {
+        "valido_tem_probabilidade_entre_0_e_1": true,
+        "valido_tem_faixa_e_fatores": true,
+        "valido_tem_aviso": true,
+        "fora_da_faixa_gera_erro": true,
+        "pedra_invalida_gera_erro": true,
+        "obrigatorio_ausente_gera_erro": true,
+        "lote_misto_isola_o_invalido": true,
+        "assinatura_barra_texto_em_numero": true
+      }
+    }
+  },
+  "metricas_gate": {
+    "candidato": {
+      "pr_auc_sobre_prevalencia": 3.9613660930209766,
+      "recall_threshold": 0.46,
+      "precisao_sobre_prevalencia": 3.7600000000000002,
+      "brier_skill_score": 0.2306098495245371,
+      "menor_recall_segmento": 0.4318181818181818,
+      "desvio_pr_auc_repeticoes": 0.013605138112320475,
+      "contrato_aprovado": true,
+      "ganho_pr_auc_sobre_melhor_baseline": -0.054928622064187915,
+      "ic_inferior_ganho_pr_auc_sobre_melhor_baseline": -0.094148274135148
+    },
+    "baseline_logistico": {
+      "pr_auc_sobre_prevalencia": 4.37442933094367,
+      "recall_threshold": 0.52,
+      "precisao_sobre_prevalencia": 3.8337254901960782,
+      "brier_skill_score": 0.2840166003484611,
+      "menor_recall_segmento": 0.45454545454545453,
+      "desvio_pr_auc_repeticoes": 0.020180997381146034,
+      "contrato_aprovado": true
+    }
+  },
+  "decisao_gate": {
+    "versao_gate": 2,
+    "promovido": null,
+    "candidato": {
+      "aprovado": false,
+      "criterios": [
+        {
+          "id": "A1",
+          "descricao": "PR-AUC no teste de pelo menos 2 vezes a prevalência do teste",
+          "metrica": "pr_auc_sobre_prevalencia",
+          "operador": ">=",
+          "limite": 2.0,
+          "valor": 3.9613660930209766,
+          "aprovado": true
+        },
+        {
+          "id": "A2",
+          "descricao": "recall no threshold escolhido",
+          "metrica": "recall_threshold",
+          "operador": ">=",
+          "limite": 0.6,
+          "valor": 0.46,
+          "aprovado": false
+        },
+        {
+          "id": "A3",
+          "descricao": "precisão no threshold de pelo menos 1,5 vez a prevalência do teste",
+          "metrica": "precisao_sobre_prevalencia",
+          "operador": ">=",
+          "limite": 1.5,
+          "valor": 3.7600000000000002,
+          "aprovado": true
+        },
+        {
+          "id": "A4",
+          "descricao": "Brier skill score positivo (melhor calibrado que a prevalência constante)",
+          "metrica": "brier_skill_score",
+          "operador": ">",
+          "limite": 0.0,
+          "valor": 0.2306098495245371,
+          "aprovado": true
+        },
+        {
+          "id": "A5",
+          "descricao": "menor recall entre segmentos com pelo menos 10 positivos no teste",
+          "metrica": "menor_recall_segmento",
+          "operador": ">=",
+          "limite": 0.5,
+          "valor": 0.4318181818181818,
+          "aprovado": false
+        },
+        {
+          "id": "A6",
+          "descricao": "desvio padrão da PR-AUC média entre 5 repetições da validação cruzada agrupada (sementes diferentes); limite de cerca de 3 vezes o ruído medido da média (0,011)",
+          "metrica": "desvio_pr_auc_repeticoes",
+          "operador": "<=",
+          "limite": 0.03,
+          "valor": 0.013605138112320475,
+          "aprovado": true
+        },
+        {
+          "id": "A7",
+          "descricao": "testes de contrato (assinatura e entrada inválida) aprovados",
+          "metrica": "contrato_aprovado",
+          "operador": "==",
+          "limite": true,
+          "valor": true,
+          "aprovado": true
+        },
+        {
+          "id": "S1",
+          "descricao": "ganho de PR-AUC no teste sobre o melhor entre B1b e B2, com IC 95% pareado acima de zero",
+          "metrica": "ganho_pr_auc_sobre_melhor_baseline",
+          "operador": ">=",
+          "limite": 0.02,
+          "valor": -0.054928622064187915,
+          "aprovado": false
+        }
+      ],
+      "reprovados": [
+        "A2",
+        "A5",
+        "S1"
+      ]
+    },
+    "baseline_logistico": {
+      "aprovado": false,
+      "criterios": [
+        {
+          "id": "A1",
+          "descricao": "PR-AUC no teste de pelo menos 2 vezes a prevalência do teste",
+          "metrica": "pr_auc_sobre_prevalencia",
+          "operador": ">=",
+          "limite": 2.0,
+          "valor": 4.37442933094367,
+          "aprovado": true
+        },
+        {
+          "id": "A2",
+          "descricao": "recall no threshold escolhido",
+          "metrica": "recall_threshold",
+          "operador": ">=",
+          "limite": 0.6,
+          "valor": 0.52,
+          "aprovado": false
+        },
+        {
+          "id": "A3",
+          "descricao": "precisão no threshold de pelo menos 1,5 vez a prevalência do teste",
+          "metrica": "precisao_sobre_prevalencia",
+          "operador": ">=",
+          "limite": 1.5,
+          "valor": 3.8337254901960782,
+          "aprovado": true
+        },
+        {
+          "id": "A4",
+          "descricao": "Brier skill score positivo (melhor calibrado que a prevalência constante)",
+          "metrica": "brier_skill_score",
+          "operador": ">",
+          "limite": 0.0,
+          "valor": 0.2840166003484611,
+          "aprovado": true
+        },
+        {
+          "id": "A5",
+          "descricao": "menor recall entre segmentos com pelo menos 10 positivos no teste",
+          "metrica": "menor_recall_segmento",
+          "operador": ">=",
+          "limite": 0.5,
+          "valor": 0.45454545454545453,
+          "aprovado": false
+        },
+        {
+          "id": "A6",
+          "descricao": "desvio padrão da PR-AUC média entre 5 repetições da validação cruzada agrupada (sementes diferentes); limite de cerca de 3 vezes o ruído medido da média (0,011)",
+          "metrica": "desvio_pr_auc_repeticoes",
+          "operador": "<=",
+          "limite": 0.03,
+          "valor": 0.020180997381146034,
+          "aprovado": true
+        },
+        {
+          "id": "A7",
+          "descricao": "testes de contrato (assinatura e entrada inválida) aprovados",
+          "metrica": "contrato_aprovado",
+          "operador": "==",
+          "limite": true,
+          "valor": true,
+          "aprovado": true
+        }
+      ],
+      "reprovados": [
+        "A2",
+        "A5"
+      ]
+    }
+  },
+  "promovido": null,
+  "ablacao_sem_historico": {
+    "C1_rf_folha5_prof6": {
+      "cv_pr_auc_media_sem_historico": 0.39706084604797337,
+      "cv_pr_auc_media_com_historico": 0.4060230110049914,
+      "diferenca": 0.008962164957018015
+    },
+    "B2_logistica": {
+      "cv_pr_auc_media_sem_historico": 0.4523238424042587,
+      "cv_pr_auc_media_com_historico": 0.4440358060522067,
+      "diferenca": -0.008288036352051997
+    }
+  },
+  "demonstracao_reprovacao": {
+    "modelo": "regressão logística só com idade e anos no programa",
+    "cv_pr_auc_media": 0.16483947322328404,
+    "teste_pr_auc": 0.12684530179082262,
+    "metricas_gate": {
+      "pr_auc_sobre_prevalencia": 0.9538766694669861,
+      "recall_threshold": 0.0,
+      "precisao_sobre_prevalencia": 0.0,
+      "brier_skill_score": -0.03389208623403772,
+      "menor_recall_segmento": 0.0,
+      "desvio_pr_auc_repeticoes": 0.0036364386758760384,
+      "contrato_aprovado": true,
+      "ganho_pr_auc_sobre_melhor_baseline": -0.45486072626019725,
+      "ic_inferior_ganho_pr_auc_sobre_melhor_baseline": -0.5335685700806477
+    },
+    "decisao": {
+      "aprovado": false,
+      "criterios": [
+        {
+          "id": "A1",
+          "descricao": "PR-AUC no teste de pelo menos 2 vezes a prevalência do teste",
+          "metrica": "pr_auc_sobre_prevalencia",
+          "operador": ">=",
+          "limite": 2.0,
+          "valor": 0.9538766694669861,
+          "aprovado": false
+        },
+        {
+          "id": "A2",
+          "descricao": "recall no threshold escolhido",
+          "metrica": "recall_threshold",
+          "operador": ">=",
+          "limite": 0.6,
+          "valor": 0.0,
+          "aprovado": false
+        },
+        {
+          "id": "A3",
+          "descricao": "precisão no threshold de pelo menos 1,5 vez a prevalência do teste",
+          "metrica": "precisao_sobre_prevalencia",
+          "operador": ">=",
+          "limite": 1.5,
+          "valor": 0.0,
+          "aprovado": false
+        },
+        {
+          "id": "A4",
+          "descricao": "Brier skill score positivo (melhor calibrado que a prevalência constante)",
+          "metrica": "brier_skill_score",
+          "operador": ">",
+          "limite": 0.0,
+          "valor": -0.03389208623403772,
+          "aprovado": false
+        },
+        {
+          "id": "A5",
+          "descricao": "menor recall entre segmentos com pelo menos 10 positivos no teste",
+          "metrica": "menor_recall_segmento",
+          "operador": ">=",
+          "limite": 0.5,
+          "valor": 0.0,
+          "aprovado": false
+        },
+        {
+          "id": "A6",
+          "descricao": "desvio padrão da PR-AUC média entre 5 repetições da validação cruzada agrupada (sementes diferentes); limite de cerca de 3 vezes o ruído medido da média (0,011)",
+          "metrica": "desvio_pr_auc_repeticoes",
+          "operador": "<=",
+          "limite": 0.03,
+          "valor": 0.0036364386758760384,
+          "aprovado": true
+        },
+        {
+          "id": "A7",
+          "descricao": "testes de contrato (assinatura e entrada inválida) aprovados",
+          "metrica": "contrato_aprovado",
+          "operador": "==",
+          "limite": true,
+          "valor": true,
+          "aprovado": true
+        },
+        {
+          "id": "S1",
+          "descricao": "ganho de PR-AUC no teste sobre o melhor entre B1b e B2, com IC 95% pareado acima de zero",
+          "metrica": "ganho_pr_auc_sobre_melhor_baseline",
+          "operador": ">=",
+          "limite": 0.02,
+          "valor": -0.45486072626019725,
+          "aprovado": false
+        }
+      ],
+      "reprovados": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "S1"
+      ]
+    }
+  },
+  "importancia_permutacao_treino": {
+    "modelo": "C1_rf_folha5_prof6",
+    "queda_pr_auc": {
+      "inde": 0.0725,
+      "ipv": 0.0666,
+      "ieg": 0.0431,
+      "ipp": 0.0422,
+      "ips": 0.0414,
+      "ida": 0.0333,
+      "por": 0.0328,
+      "defasagem": 0.0315,
+      "mat": 0.0265,
+      "iaa": 0.0241,
+      "pedra_ano_anterior_ord": 0.0233,
+      "delta_inde": 0.021,
+      "idade": 0.0208,
+      "inde_ano_anterior": 0.0183,
+      "pedra_ord": 0.018,
+      "ing": 0.0165,
+      "anos_no_programa": 0.0154,
+      "fase_equiv": 0.0111,
+      "ian": 0.0056,
+      "tem_historico": 0.0034,
+      "escola_publica": 0.0007
+    }
+  },
+  "git_sha": "2251e1070d813ffa41ce74d438e50ea692095d9c",
+  "hash_pacote": "319fb4684699197e",
+  "tabela": "workspace.pm_gold.base_modelagem",
+  "versao_dados_delta": 1,
+  "registro": {
+    "C1_rf_folha5_prof6": {
+      "versao": "2",
+      "gate_status": "reprovado",
+      "run_id": "3326fa7687b54956983663a43564dd12",
+      "alias": "challenger"
+    },
+    "D_fraco_idade_e_tempo": {
+      "versao": "3",
+      "gate_status": "reprovado",
+      "run_id": "7575a4e262884a46a3a3023df1124d67"
+    }
+  },
+  "champion_apos_run": null,
+  "run_oficial": "1c6440b21227437c9403eb7ca9601a29"
+}

@@ -1,0 +1,21 @@
+# Ganchos locais opcionais: `uv run pre-commit install` (ou pre-commit instalado à parte).
+# O CI roda as mesmas checagens, então nada depende deste arquivo para ser verificado.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run ruff check
+        language: system
+        types: [python]
+      - id: readme-consistente
+        name: README consistente com reports/*.json
+        entry: uv run python scripts/gerar_readme.py --verificar
+        language: system
+        pass_filenames: false
+        files: ^(README\.md|reports/.*\.json|scripts/gerar_readme\.py)$

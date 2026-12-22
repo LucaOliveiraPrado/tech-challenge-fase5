@@ -1,0 +1,62 @@
+# CI do projeto (F15): lint, testes unitários, cenários BDD e varredura de segredos.
+# Roda só com dados sintéticos: a base da ONG nunca entra no repositório nem no CI.
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "feat/**", "fix/**", "docs/**"]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Lint, testes e cenários BDD
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalar o uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Instalar as dependências travadas (uv.lock, Python de .python-version)
+        run: uv sync --locked
+
+      - name: Ruff
+        run: uv run ruff check .
+
+      - name: Pytest (unitários e cenários BDD em tests/features)
+        run: uv run pytest -q
+
+      - name: README consistente com reports/*.json
+        run: uv run python scripts/gerar_readme.py --verificar
+
+  segredos:
+    name: Varredura de segredos (gitleaks)
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSAO: 8.30.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # todo o histórico, não só o último commit
+
+      - name: Instalar o gitleaks (release oficial, hash conferido)
+        run: |
+          arquivo="gitleaks_${GITLEAKS_VERSAO}_linux_x64.tar.gz"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSAO}"
+          curl -sSfL -o "$arquivo" "$base/$arquivo"
+          curl -sSfL -o checksums.txt "$base/gitleaks_${GITLEAKS_VERSAO}_checksums.txt"
+          grep " $arquivo\$" checksums.txt | sha256sum -c -
+          tar -xzf "$arquivo" gitleaks
+
+      - name: Varrer todo o histórico do git
+        run: ./gitleaks git --config .gitleaks.toml --redact --verbose .

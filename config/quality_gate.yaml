@@ -1,12 +1,19 @@
-# Quality gate v1 (Requisito 6). Congelado ANTES de qualquer treino de modelo:
-# a prova é o commit deste arquivo e a tag git "gate-v1", anteriores a todos os
-# runs do experimento oficial no MLflow. Qualquer mudança cria "gate-v2" com
-# justificativa em reports/decisoes_tecnicas.md e nunca com base no conjunto de teste.
+# Quality gate (Requisito 6). Congelado ANTES do run oficial: a prova é o commit
+# deste arquivo e a tag git da versão, anteriores ao run que avalia o teste.
+# Qualquer mudança cria uma nova versão com justificativa em
+# reports/decisoes_tecnicas.md e nunca com base no conjunto de teste.
+#
+# Histórico:
+#   v1 (tag gate-v1): versão inicial, antes de qualquer treino.
+#   v2 (tag gate-v2): só o A6 mudou. O desvio entre folds do v1 media ruído de
+#     avaliação: com previsões fixas e só sorteando os folds, o desvio fica em 0,095
+#     na mediana e só 36,5% dos sorteios passariam no limite de 0,08
+#     (reports/ruido_folds.json, calculado só com o treino). Decisão D15.
 #
 # Contexto conhecido no congelamento (reports/qualidade_dados.json):
 #   treino 1.228 pares, 123 positivos (prevalência 10,0%)
 #   teste fora do tempo 2024->2025: 752 pares, 100 positivos (prevalência 13,3%)
-versao: 1
+versao: 2
 congelado_em: "2026-12-12"
 alvo: alvo_quartzo_t1
 conjunto_de_avaliacao: "teste fora do tempo 2024->2025, avaliado uma única vez"
@@ -62,10 +69,11 @@ criterios_absolutos:
     limite: 0.50
     segmentos: [auditoria_genero, escola_publica, faixa_fase]
   A6:
-    descricao: "desvio padrão da PR-AUC entre os folds da validação cruzada"
-    metrica: desvio_pr_auc_folds
+    descricao: "desvio padrão da PR-AUC média entre 5 repetições da validação cruzada agrupada (sementes diferentes); limite de cerca de 3 vezes o ruído medido da média (0,011)"
+    metrica: desvio_pr_auc_repeticoes
     operador: "<="
-    limite: 0.08
+    limite: 0.03
+    sementes: [0, 1, 2, 3, 4]
   A7:
     descricao: "testes de contrato (assinatura e entrada inválida) aprovados"
     metrica: contrato_aprovado

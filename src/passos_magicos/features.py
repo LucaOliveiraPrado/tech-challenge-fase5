@@ -21,8 +21,17 @@ from sklearn.preprocessing import StandardScaler
 
 from passos_magicos.data import PEDRA_ORDINAL
 
-RAIZ = Path(__file__).resolve().parents[2]
-CONFIG_PADRAO = RAIZ / "config" / "features.yaml"
+
+def caminho_config(nome: str) -> Path:
+    """config/ dentro do pacote instalado (wheel) ou na raiz do repositório (desenvolvimento)."""
+    aqui = Path(__file__).resolve()
+    for base in (aqui.parent / "config", aqui.parents[2] / "config"):
+        if (base / nome).exists():
+            return base / nome
+    raise FileNotFoundError(f"config/{nome} não encontrado")
+
+
+CONFIG_PADRAO = caminho_config("features.yaml")
 FASE_MAX_ESCOLAR = 7
 SEMENTE = 42
 
@@ -126,9 +135,10 @@ def separar_treino_teste(
     return base[~teste].reset_index(drop=True), base[teste].reset_index(drop=True)
 
 
-def folds_agrupados(treino: pd.DataFrame, cfg: ConfigFeatures, n_folds: int = 5):
+def folds_agrupados(treino: pd.DataFrame, cfg: ConfigFeatures, n_folds: int = 5,
+                    semente: int = SEMENTE):
     """Folds estratificados pelo alvo e agrupados por estudante."""
-    cv = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=SEMENTE)
+    cv = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=semente)
     return list(cv.split(treino[cfg.colunas], treino[cfg.alvo], groups=treino[cfg.grupo]))
 
 

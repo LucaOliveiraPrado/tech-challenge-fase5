@@ -1,0 +1,900 @@
+{
+ "bloco01": [
+  {
+   "slide": "cover",
+   "ate": "Nesse",
+   "cues": [
+    [
+     "h1",
+     "@0.15",
+     "surge"
+    ],
+    [
+     ".suave",
+     "nome"
+    ],
+    [
+     ".sobre",
+     "apresentar"
+    ],
+    [
+     ".lead",
+     "fase+0.4"
+    ]
+   ]
+  },
+  {
+   "slide": "problema",
+   "cues": [
+    [
+     ".sobre",
+     "@0.05",
+     "surge"
+    ],
+    [
+     "h2",
+     "@0.15"
+    ],
+    [
+     ".linha > .cartao:nth-child(1)",
+     "acompanha"
+    ],
+    [
+     ".linha > .cartao:nth-child(2)",
+     "pergunta"
+    ],
+    [
+     ".linha > .cartao:nth-child(3)",
+     "seguinte+0.6"
+    ],
+    [
+     ".rodape",
+     "seguinte+1.2",
+     "surge"
+    ]
+   ]
+  }
+ ],
+ "bloco02": [
+  {
+   "slide": "alvo",
+   "cues": [
+    [
+     ".linha > .col > .cartao:nth-child(1)",
+     "Prever"
+    ],
+    [
+     ".linha > .col > .cartao:nth-child(2)",
+     "virada"
+    ],
+    [
+     ".linha > .cartao:first-child",
+     "estudante"
+    ],
+    [
+     ".linha > .cartao:first-child",
+     "quartzo+0.3",
+     "realce"
+    ]
+   ]
+  }
+ ],
+ "bloco03": [
+  {
+   "tela": "job_dados",
+   "ate": "Nomes",
+   "passos": [
+    {
+     "quando": "job",
+     "camera": [
+      217,
+      60,
+      1283,
+      620
+     ]
+    },
+    {
+     "quando": "bronze",
+     "caixa": [
+      340,
+      537,
+      281,
+      113
+     ],
+     "cursor": [
+      500,
+      600
+     ]
+    },
+    {
+     "quando": "silver",
+     "caixa": [
+      720,
+      537,
+      281,
+      113
+     ],
+     "cursor": [
+      880,
+      600
+     ]
+    },
+    {
+     "quando": "24",
+     "rotulo": {
+      "texto": "24 regras de qualidade",
+      "x": 700,
+      "y": 684
+     }
+    },
+    {
+     "quando": "Gold",
+     "caixa": [
+      1100,
+      537,
+      281,
+      113
+     ],
+     "cursor": [
+      1260,
+      600
+     ]
+    }
+   ]
+  },
+  {
+   "slide": "dados",
+   "cues": [
+    [
+     ".linha > .cartao:nth-child(1)",
+     "@0.0"
+    ],
+    [
+     ".linha > .cartao:nth-child(2)",
+     "@0.12"
+    ],
+    [
+     ".linha > .cartao:nth-child(3)",
+     "@0.24"
+    ],
+    [
+     "section > p:nth-of-type(2)",
+     "@0.45"
+    ],
+    [
+     "section > p:nth-of-type(2)",
+     "@1.0",
+     "realce"
+    ]
+   ]
+  }
+ ],
+ "bloco04": [
+  {
+   "slide": "validacao",
+   "cues": [
+    [
+     "section > .linha:nth-of-type(1) > .cartao:nth-child(1)",
+     "treino"
+    ],
+    [
+     "section > .linha:nth-of-type(1) > .cartao:nth-child(2)",
+     "testes"
+    ],
+    [
+     "section > .linha:nth-of-type(2)",
+     "criterios"
+    ]
+   ]
+  }
+ ],
+ "bloco05": [
+  {
+   "tela": "experimento",
+   "ate": "Cada",
+   "passos": [
+    {
+     "quando": "MLflow",
+     "camera": [
+      395,
+      190,
+      1100,
+      580
+     ]
+    },
+    {
+     "quando": "modelos",
+     "caixa": [
+      470,
+      258,
+      330,
+      412
+     ],
+     "cursor": [
+      640,
+      242
+     ]
+    },
+    {
+     "quando": "baselines",
+     "caixa": [
+      470,
+      548,
+      330,
+      122
+     ],
+     "cursor": [
+      600,
+      610
+     ]
+    },
+    {
+     "quando": "candidatos",
+     "caixa": [
+      470,
+      290,
+      330,
+      256
+     ],
+     "cursor": [
+      600,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "tela": "run_oficial",
+   "passos": [
+    {
+     "quando": "@0.1",
+     "camera": [
+      218,
+      186,
+      822,
+      500
+     ]
+    },
+    {
+     "quando": "parametros",
+     "camera": [
+      1063,
+      724,
+      830,
+      290
+     ],
+     "caixa": [
+      1068,
+      805,
+      806,
+      196
+     ]
+    },
+    {
+     "quando": "commit",
+     "camera": [
+      218,
+      186,
+      822,
+      500
+     ],
+     "caixa": [
+      402,
+      498,
+      586,
+      100
+     ]
+    },
+    {
+     "quando": "versao",
+     "caixa": [
+      400,
+      438,
+      432,
+      26
+     ]
+    }
+   ]
+  }
+ ],
+ "bloco06": [
+  {
+   "slide": "modelos",
+   "cues": [
+    [
+     "table",
+     "@0.3"
+    ],
+    [
+     "table tr:nth-child(5)",
+     "logistica",
+     "realce"
+    ],
+    [
+     ".col > p",
+     "prevalencia"
+    ],
+    [
+     "img.evidencia",
+     "random"
+    ]
+   ]
+  }
+ ],
+ "bloco07": [
+  {
+   "slide": "gate",
+   "cues": [
+    [
+     "table tr:nth-child(3)",
+     "pediu",
+     "realce"
+    ],
+    [
+     "table tr:nth-child(6)",
+     "meninas",
+     "realce"
+    ],
+    [
+     "table + p",
+     "nenhuma"
+    ]
+   ]
+  }
+ ],
+ "bloco08": [
+  {
+   "slide": "decisao",
+   "cues": [
+    [
+     ".sobre",
+     "@0.1",
+     "surge"
+    ],
+    [
+     "h1",
+     "Nao"
+    ],
+    [
+     ".linha > p:nth-child(1)",
+     "sombra"
+    ],
+    [
+     ".linha > p:nth-child(2)",
+     "correcao"
+    ],
+    [
+     ".linha > p:nth-child(3)",
+     "2026+0.8"
+    ]
+   ]
+  }
+ ],
+ "bloco09": [
+  {
+   "tela": "modelo",
+   "ate": "cada",
+   "passos": [
+    {
+     "quando": "tres",
+     "camera": [
+      538,
+      236,
+      1045,
+      350
+     ]
+    },
+    {
+     "quando": "logistica",
+     "caixa": [
+      545,
+      496,
+      1030,
+      82
+     ],
+     "cursor": [
+      962,
+      516
+     ]
+    },
+    {
+     "quando": "random",
+     "caixa": [
+      545,
+      407,
+      1030,
+      88
+     ],
+     "cursor": [
+      970,
+      427
+     ]
+    },
+    {
+     "quando": "demonstracao",
+     "caixa": [
+      545,
+      318,
+      1030,
+      88
+     ],
+     "cursor": [
+      640,
+      336
+     ]
+    },
+    {
+     "quando": "champion",
+     "caixa": [
+      915,
+      288,
+      170,
+      292
+     ],
+     "cursor": [
+      950,
+      300
+     ]
+    }
+   ]
+  },
+  {
+   "tela": "modelo_v1",
+   "passos": [
+    {
+     "quando": "@0.1",
+     "camera": [
+      1585,
+      170,
+      310,
+      360
+     ]
+    },
+    {
+     "quando": "originou",
+     "caixa": [
+      1588,
+      326,
+      262,
+      26
+     ],
+     "cursor": [
+      1772,
+      340
+     ],
+     "clique": true
+    }
+   ]
+  }
+ ],
+ "bloco10": [
+  {
+   "tela": "endpoint",
+   "ate": "devolve",
+   "passos": [
+    {
+     "quando": "endpoint",
+     "caixa": [
+      222,
+      210,
+      84,
+      48
+     ],
+     "cursor": [
+      262,
+      236
+     ]
+    },
+    {
+     "quando": "Serving",
+     "camera": [
+      218,
+      456,
+      1200,
+      194
+     ],
+     "caixa": [
+      230,
+      552,
+      1180,
+      52
+     ],
+     "cursor": [
+      870,
+      568
+     ]
+    },
+    {
+     "quando": "recebe",
+     "camera": [
+      218,
+      668,
+      1200,
+      312
+     ],
+     "caixa": [
+      230,
+      790,
+      1176,
+      136
+     ],
+     "cursor": [
+      700,
+      860
+     ]
+    }
+   ]
+  },
+  {
+   "slide": "deploy",
+   "cues": [
+    [
+     ".col > .cartao:nth-child(3)",
+     "@0.2",
+     "realce"
+    ],
+    [
+     ".linha > .cartao",
+     "aviso+0.6"
+    ]
+   ]
+  }
+ ],
+ "bloco11": [
+  {
+   "tela": "app_perfil",
+   "ate": "mostra",
+   "passos": [
+    {
+     "quando": "Databricks",
+     "caixa": [
+      80,
+      224,
+      1755,
+      80
+     ]
+    },
+    {
+     "quando": "Escolha",
+     "caixa": [
+      80,
+      501,
+      1755,
+      40
+     ],
+     "cursor": [
+      1812,
+      522
+     ],
+     "clique": true
+    },
+    {
+     "quando": "estimativa",
+     "caixa": [
+      96,
+      993,
+      113,
+      40
+     ],
+     "cursor": [
+      152,
+      1013
+     ],
+     "clique": true
+    }
+   ]
+  },
+  {
+   "tela": "app_resultado",
+   "passos": [
+    {
+     "quando": "88",
+     "caixa": [
+      76,
+      498,
+      262,
+      70
+     ]
+    },
+    {
+     "quando": "faixa",
+     "caixa": [
+      666,
+      498,
+      160,
+      70
+     ]
+    },
+    {
+     "quando": "pesou",
+     "caixa": [
+      76,
+      585,
+      620,
+      165
+     ]
+    },
+    {
+     "quando": "associacoes",
+     "caixa": [
+      76,
+      586,
+      500,
+      26
+     ]
+    }
+   ]
+  }
+ ],
+ "bloco12": [
+  {
+   "tela": "app_ida15",
+   "ate": "Testo",
+   "passos": [
+    {
+     "quando": "@0.1",
+     "camera": [
+      100,
+      700,
+      1300,
+      230
+     ]
+    },
+    {
+     "quando": "IDA",
+     "caixa": [
+      97,
+      791,
+      236,
+      40
+     ],
+     "cursor": [
+      215,
+      812
+     ],
+     "clique": true
+    },
+    {
+     "quando": "erro",
+     "caixa": [
+      97,
+      848,
+      1720,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "tela": "app_abc",
+   "ate": "Pelo",
+   "passos": [
+    {
+     "quando": "@0.1",
+     "camera": [
+      100,
+      700,
+      1300,
+      290
+     ]
+    },
+    {
+     "quando": "Testo",
+     "caixa": [
+      965,
+      791,
+      289,
+      40
+     ],
+     "cursor": [
+      1110,
+      812
+     ],
+     "clique": true
+    },
+    {
+     "quando": "barrado",
+     "caixa": [
+      97,
+      848,
+      1720,
+      55
+     ]
+    },
+    {
+     "quando": "assinatura",
+     "caixa": [
+      97,
+      920,
+      1720,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "slide": "deploy",
+   "cues": [
+    [
+     ".linha > .cartao",
+     "nove",
+     "realce"
+    ]
+   ]
+  }
+ ],
+ "bloco13": [
+  {
+   "tela": "job_operacao",
+   "ate": "existe",
+   "passos": [
+    {
+     "quando": "@0.2",
+     "camera": [
+      217,
+      60,
+      1283,
+      620
+     ]
+    },
+    {
+     "quando": "aplica",
+     "caixa": [
+      530,
+      537,
+      281,
+      113
+     ],
+     "cursor": [
+      690,
+      600
+     ]
+    },
+    {
+     "quando": "drift",
+     "caixa": [
+      910,
+      537,
+      281,
+      113
+     ],
+     "cursor": [
+      1070,
+      600
+     ]
+    }
+   ]
+  },
+  {
+   "tela": "app_monitor",
+   "passos": [
+    {
+     "quando": "real",
+     "caixa": [
+      76,
+      476,
+      260,
+      70
+     ]
+    },
+    {
+     "quando": "limiar",
+     "caixa": [
+      666,
+      476,
+      300,
+      95
+     ]
+    },
+    {
+     "quando": "simulado",
+     "caixa": [
+      1256,
+      476,
+      300,
+      95
+     ]
+    },
+    {
+     "quando": "interference",
+     "camera": {
+      "centro": [
+       895,
+       960
+      ],
+      "zoom": 1.15
+     }
+    },
+    {
+     "quando": "log",
+     "caixa": [
+      80,
+      940,
+      1755,
+      140
+     ]
+    }
+   ]
+  }
+ ],
+ "bloco14": [
+  {
+   "slide": "responsavel",
+   "cues": [
+    [
+     ".linha > .cartao:nth-child(1)",
+     "nunca"
+    ],
+    [
+     ".linha > .cartao:nth-child(2)",
+     "criancas"
+    ],
+    [
+     ".linha > .cartao:nth-child(3)",
+     "agregado+0.6"
+    ]
+   ]
+  }
+ ],
+ "bloco15": [
+  {
+   "slide": "reprodutibilidade",
+   "ate": "proximo",
+   "cues": [
+    [
+     ".linha > .cartao:nth-child(1)",
+     "pipeline"
+    ],
+    [
+     ".linha > .cartao:nth-child(2)",
+     "testes"
+    ],
+    [
+     ".linha > .cartao:nth-child(3)",
+     "testes+0.7"
+    ],
+    [
+     ".linha > .cartao:nth-child(4)",
+     "testes+1.4"
+    ]
+   ]
+  },
+  {
+   "slide": "riscos",
+   "ate": "Mais",
+   "cues": [
+    [
+     ".linha > .cartao:nth-child(1)",
+     "@0.1"
+    ],
+    [
+     ".linha > .cartao:nth-child(2)",
+     "avaliar"
+    ]
+   ]
+  },
+  {
+   "slide": "obrigado",
+   "cues": [
+    [
+     ".sobre",
+     "@0.1",
+     "surge"
+    ],
+    [
+     "h1",
+     "processo"
+    ],
+    [
+     ".lead",
+     "Muito"
+    ],
+    [
+     ".suave",
+     "Muito+0.5",
+     "surge"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+# Limites do monitoramento (F13). Detalhes e ações em docs/monitoring_plan.md.
+versao: 1
+
+drift_features:
+  metodo: psi
+  faixas: 10              # quantis da referência (treino); ausência vira uma faixa própria
+  alerta: 0.10            # PSI de 0,10 a 0,25: investigar
+  acao: 0.25              # PSI acima de 0,25: reavaliar o modelo antes de usar as previsões
+
+drift_previsoes:
+  psi_alerta: 0.10
+  psi_acao: 0.25
+  variacao_max_faixa_alta_pp: 10   # pontos percentuais na proporção de previsões acima do limiar
+
+qualidade_entrada:
+  taxa_max_registros_invalidos: 0.05
+
+operacao:
+  taxa_max_erro_http: 0.01
+  latencia_p95_max_ms: 2000
+
+desempenho_com_rotulo:
+  queda_max_pr_auc: 0.05   # contra o teste fora do tempo, quando o rótulo do ciclo seguinte chegar
+
+# Cenário sintético usado para provar que o alerta dispara (deslocamento aplicado ao lote atual).
+simulacao_drift:
+  ida: -2.0
+  ieg: -1.5
+  ipv: -1.0

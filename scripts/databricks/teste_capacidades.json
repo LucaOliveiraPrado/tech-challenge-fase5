@@ -1,0 +1,21 @@
+{
+  "run_name": "f0-teste-capacidades",
+  "tasks": [
+    {
+      "task_key": "teste_capacidades",
+      "spark_python_task": {
+        "python_file": "/Workspace/Shared/passos-magicos/teste_capacidades.py"
+      },
+      "environment_key": "padrao"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "padrao",
+      "spec": {
+        "environment_version": "4",
+        "dependencies": ["openpyxl", "lightgbm", "pyyaml"]
+      }
+    }
+  ]
+}

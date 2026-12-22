@@ -35,4 +35,7 @@ mlartifacts/
 .databricks/
 
 # Vídeo (montagem local; versão final vai para a release)
-video/
+/video/
+
+# Pacote de entrega (vídeo e PDF vão para a release; o TXT vai para o FIAP ON)
+/entregavel/

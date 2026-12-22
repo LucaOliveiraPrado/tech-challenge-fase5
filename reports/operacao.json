@@ -1,0 +1,709 @@
+{
+  "lote": [
+    {
+      "versao_modelo": "1",
+      "alias": "sombra",
+      "gate_status": "reprovado",
+      "modo": "sombra",
+      "faixa_risco": "alto",
+      "estudantes": "266",
+      "prob_media": "0.5564"
+    },
+    {
+      "versao_modelo": "1",
+      "alias": "sombra",
+      "gate_status": "reprovado",
+      "modo": "sombra",
+      "faixa_risco": "baixo",
+      "estudantes": "643",
+      "prob_media": "0.0241"
+    },
+    {
+      "versao_modelo": "1",
+      "alias": "sombra",
+      "gate_status": "reprovado",
+      "modo": "sombra",
+      "faixa_risco": "medio",
+      "estudantes": "153",
+      "prob_media": "0.1556"
+    }
+  ],
+  "monitoramento": {
+    "execucao_ts": "2026-12-12T14:47:42.751Z",
+    "resumo": {
+      "modelo": "workspace.pm_ml.risco_quartzo_t1@sombra",
+      "referencia": {
+        "linhas": 1228,
+        "transicoes": [
+          "2022->2023",
+          "2023->2024"
+        ]
+      },
+      "lote_atual": {
+        "linhas": 1062
+      },
+      "drift_real": {
+        "features_em_acao": [
+          "ipp",
+          "inde_ano_anterior",
+          "delta_inde",
+          "ips",
+          "por",
+          "ipv",
+          "iaa",
+          "mat"
+        ],
+        "features_em_alerta": [
+          "fase_equiv",
+          "ida",
+          "defasagem",
+          "ieg",
+          "inde",
+          "anos_no_programa",
+          "ing",
+          "ian"
+        ],
+        "top5_psi": [
+          {
+            "feature": "ipp",
+            "psi": 4.178,
+            "status": "acao"
+          },
+          {
+            "feature": "inde_ano_anterior",
+            "psi": 0.6311,
+            "status": "acao"
+          },
+          {
+            "feature": "delta_inde",
+            "psi": 0.5882,
+            "status": "acao"
+          },
+          {
+            "feature": "ips",
+            "psi": 0.5502,
+            "status": "acao"
+          },
+          {
+            "feature": "por",
+            "psi": 0.3904,
+            "status": "acao"
+          }
+        ],
+        "previsoes": {
+          "psi_probabilidades": 0.2979,
+          "status_psi": "acao",
+          "proporcao_acima_limiar_referencia": 0.1352,
+          "proporcao_acima_limiar_atual": 0.2505,
+          "variacao_pp": 11.53,
+          "status_variacao": "alerta"
+        }
+      },
+      "drift_simulado": {
+        "deslocamentos": {
+          "ida": -2.0,
+          "ieg": -1.5,
+          "ipv": -1.0
+        },
+        "features_em_acao": [
+          "ieg",
+          "ipp",
+          "ida",
+          "ipv",
+          "delta_inde",
+          "inde",
+          "inde_ano_anterior",
+          "pedra_ord",
+          "ips",
+          "por",
+          "iaa",
+          "mat"
+        ],
+        "previsoes": {
+          "psi_probabilidades": 0.6363,
+          "status_psi": "acao",
+          "proporcao_acima_limiar_referencia": 0.1352,
+          "proporcao_acima_limiar_atual": 0.436,
+          "variacao_pp": 30.08,
+          "status_variacao": "alerta"
+        }
+      },
+      "operacao": {
+        "chamadas": 1,
+        "registros": 1062,
+        "por_origem": {
+          "lote": 1
+        },
+        "taxa_erro_http": 0.0,
+        "status_erro_http": "ok",
+        "latencia_p95_ms": 272.5,
+        "status_latencia": "ok",
+        "taxa_registros_invalidos": 0.0,
+        "status_invalidos": "ok"
+      },
+      "alertas": 37
+    }
+  },
+  "alertas_ultima_execucao": [
+    {
+      "cenario": "real",
+      "severidade": "acao",
+      "alertas": "9"
+    },
+    {
+      "cenario": "real",
+      "severidade": "alerta",
+      "alertas": "9"
+    },
+    {
+      "cenario": "simulado",
+      "severidade": "acao",
+      "alertas": "13"
+    },
+    {
+      "cenario": "simulado",
+      "severidade": "alerta",
+      "alertas": "6"
+    }
+  ],
+  "drift_ultima_execucao": [
+    {
+      "cenario": "real",
+      "feature": "ipp",
+      "psi": "4.178",
+      "ks": "0.1083",
+      "media_referencia": "7.6187",
+      "media_atual": "7.6443",
+      "ausentes_referencia": "0.4503",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "real",
+      "feature": "inde_ano_anterior",
+      "psi": "0.6311",
+      "ks": "0.1565",
+      "media_referencia": "7.3854",
+      "media_atual": "7.6048",
+      "ausentes_referencia": "0.649",
+      "ausentes_atual": "0.29",
+      "status": "acao"
+    },
+    {
+      "cenario": "real",
+      "feature": "delta_inde",
+      "psi": "0.5882",
+      "ks": "0.142",
+      "media_referencia": "-0.0267",
+      "media_atual": "-0.2147",
+      "ausentes_referencia": "0.649",
+      "ausentes_atual": "0.29",
+      "status": "acao"
+    },
+    {
+      "cenario": "real",
+      "feature": "ips",
+      "psi": "0.5502",
+      "ks": "0.2408",
+      "media_referencia": "5.9261",
+      "media_atual": "6.7687",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "real",
+      "feature": "por",
+      "psi": "0.3904",
+      "ks": "0.1878",
+      "media_referencia": "6.9075",
+      "media_atual": "6.0822",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0282",
+      "status": "acao"
+    },
+    {
+      "cenario": "real",
+      "feature": "ipv",
+      "psi": "0.3213",
+      "ks": "0.2046",
+      "media_referencia": "7.8032",
+      "media_atual": "7.412",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "real",
+      "feature": "iaa",
+      "psi": "0.3134",
+      "ks": "0.1208",
+      "media_referencia": "7.6748",
+      "media_atual": "8.6477",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "real",
+      "feature": "mat",
+      "psi": "0.2985",
+      "ks": "0.1558",
+      "media_referencia": "6.3737",
+      "media_atual": "5.6704",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0282",
+      "status": "acao"
+    },
+    {
+      "cenario": "real",
+      "feature": "fase_equiv",
+      "psi": "0.2474",
+      "ks": "0.2051",
+      "media_referencia": "1.8111",
+      "media_atual": "2.7514",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "real",
+      "feature": "ida",
+      "psi": "0.2029",
+      "ks": "0.1699",
+      "media_referencia": "6.6784",
+      "media_atual": "5.9794",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "real",
+      "feature": "defasagem",
+      "psi": "0.1922",
+      "ks": "0.1183",
+      "media_referencia": "-0.7606",
+      "media_atual": "-0.8249",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "real",
+      "feature": "ieg",
+      "psi": "0.1462",
+      "ks": "0.1111",
+      "media_referencia": "8.6234",
+      "media_atual": "8.6137",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "real",
+      "feature": "inde",
+      "psi": "0.1281",
+      "ks": "0.1023",
+      "media_referencia": "7.3668",
+      "media_atual": "7.3802",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "real",
+      "feature": "anos_no_programa",
+      "psi": "0.1277",
+      "ks": "0.1276",
+      "media_referencia": "1.5537",
+      "media_atual": "1.7081",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "real",
+      "feature": "ing",
+      "psi": "0.1177",
+      "ks": "0.0345",
+      "media_referencia": "6.3425",
+      "media_atual": "6.3492",
+      "ausentes_referencia": "0.7085",
+      "ausentes_atual": "0.5518",
+      "status": "alerta"
+    },
+    {
+      "cenario": "real",
+      "feature": "ian",
+      "psi": "0.109",
+      "ks": "0.0583",
+      "media_referencia": "6.8893",
+      "media_atual": "6.9209",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "real",
+      "feature": "idade",
+      "psi": "0.0867",
+      "ks": "0.1063",
+      "media_referencia": "11.5008",
+      "media_atual": "12.177",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "ok"
+    },
+    {
+      "cenario": "real",
+      "feature": "pedra_ano_anterior_ord",
+      "psi": "0.0688",
+      "ks": "0.157",
+      "media_referencia": "1.8417",
+      "media_atual": "2.0756",
+      "ausentes_referencia": "0.4031",
+      "ausentes_atual": "0.29",
+      "status": "ok"
+    },
+    {
+      "cenario": "real",
+      "feature": "pedra_ord",
+      "psi": "0.0267",
+      "ks": "0.0832",
+      "media_referencia": "1.8453",
+      "media_atual": "1.8559",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "ok"
+    },
+    {
+      "cenario": "real",
+      "feature": "escola_publica",
+      "psi": "0.0019",
+      "ks": "0.001",
+      "media_referencia": "0.8559",
+      "media_atual": "0.8549",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "9.0E-4",
+      "status": "ok"
+    },
+    {
+      "cenario": "real",
+      "feature": "tem_historico",
+      "psi": "0.0",
+      "ks": "0.1131",
+      "media_referencia": "0.5969",
+      "media_atual": "0.71",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "ok"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "ieg",
+      "psi": "4.9554",
+      "ks": "0.6189",
+      "media_referencia": "8.6234",
+      "media_atual": "7.1137",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "ipp",
+      "psi": "4.178",
+      "ks": "0.1083",
+      "media_referencia": "7.6187",
+      "media_atual": "7.6443",
+      "ausentes_referencia": "0.4503",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "ida",
+      "psi": "3.1904",
+      "ks": "0.57",
+      "media_referencia": "6.6784",
+      "media_atual": "3.9924",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "ipv",
+      "psi": "1.7467",
+      "ks": "0.4759",
+      "media_referencia": "7.8032",
+      "media_atual": "6.412",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "delta_inde",
+      "psi": "1.4469",
+      "ks": "0.5346",
+      "media_referencia": "-0.0267",
+      "media_atual": "-1.1147",
+      "ausentes_referencia": "0.649",
+      "ausentes_atual": "0.29",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "inde",
+      "psi": "0.7201",
+      "ks": "0.3461",
+      "media_referencia": "7.3668",
+      "media_atual": "6.4802",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "inde_ano_anterior",
+      "psi": "0.6311",
+      "ks": "0.1565",
+      "media_referencia": "7.3854",
+      "media_atual": "7.6048",
+      "ausentes_referencia": "0.649",
+      "ausentes_atual": "0.29",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "pedra_ord",
+      "psi": "0.6015",
+      "ks": "0.3298",
+      "media_referencia": "1.8453",
+      "media_atual": "1.1168",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "ips",
+      "psi": "0.5502",
+      "ks": "0.2408",
+      "media_referencia": "5.9261",
+      "media_atual": "6.7687",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "por",
+      "psi": "0.3904",
+      "ks": "0.1878",
+      "media_referencia": "6.9075",
+      "media_atual": "6.0822",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0282",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "iaa",
+      "psi": "0.3134",
+      "ks": "0.1208",
+      "media_referencia": "7.6748",
+      "media_atual": "8.6477",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "mat",
+      "psi": "0.2985",
+      "ks": "0.1558",
+      "media_referencia": "6.3737",
+      "media_atual": "5.6704",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0282",
+      "status": "acao"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "fase_equiv",
+      "psi": "0.2474",
+      "ks": "0.2051",
+      "media_referencia": "1.8111",
+      "media_atual": "2.7514",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "defasagem",
+      "psi": "0.1922",
+      "ks": "0.1183",
+      "media_referencia": "-0.7606",
+      "media_atual": "-0.8249",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "anos_no_programa",
+      "psi": "0.1277",
+      "ks": "0.1276",
+      "media_referencia": "1.5537",
+      "media_atual": "1.7081",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "ing",
+      "psi": "0.1177",
+      "ks": "0.0345",
+      "media_referencia": "6.3425",
+      "media_atual": "6.3492",
+      "ausentes_referencia": "0.7085",
+      "ausentes_atual": "0.5518",
+      "status": "alerta"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "ian",
+      "psi": "0.109",
+      "ks": "0.0583",
+      "media_referencia": "6.8893",
+      "media_atual": "6.9209",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "alerta"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "idade",
+      "psi": "0.0867",
+      "ks": "0.1063",
+      "media_referencia": "11.5008",
+      "media_atual": "12.177",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "ok"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "pedra_ano_anterior_ord",
+      "psi": "0.0688",
+      "ks": "0.157",
+      "media_referencia": "1.8417",
+      "media_atual": "2.0756",
+      "ausentes_referencia": "0.4031",
+      "ausentes_atual": "0.29",
+      "status": "ok"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "escola_publica",
+      "psi": "0.0019",
+      "ks": "0.001",
+      "media_referencia": "0.8559",
+      "media_atual": "0.8549",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "9.0E-4",
+      "status": "ok"
+    },
+    {
+      "cenario": "simulado",
+      "feature": "tem_historico",
+      "psi": "0.0",
+      "ks": "0.1131",
+      "media_referencia": "0.5969",
+      "media_atual": "0.71",
+      "ausentes_referencia": "0.0",
+      "ausentes_atual": "0.0",
+      "status": "ok"
+    }
+  ],
+  "log_inferencias": [
+    {
+      "origem": "app",
+      "chamadas": "6",
+      "registros": "6",
+      "registros_http_erro": "1",
+      "registros_com_erro": "3",
+      "latencia_mediana_ms": "168.0"
+    },
+    {
+      "origem": "cliente",
+      "chamadas": "9",
+      "registros": "11",
+      "registros_http_erro": "3",
+      "registros_com_erro": "6",
+      "latencia_mediana_ms": "305.0"
+    },
+    {
+      "origem": "lote",
+      "chamadas": "1",
+      "registros": "1062",
+      "registros_http_erro": "0",
+      "registros_com_erro": "0",
+      "latencia_mediana_ms": "273.0"
+    }
+  ],
+  "chamadas_app": [
+    {
+      "registrado_em": "2026-12-12T16:16:10.000Z",
+      "status_http": "200",
+      "latencia_ms": "33042.0",
+      "probabilidade_risco": "0.2952",
+      "faixa_risco": "alto",
+      "erro": null
+    },
+    {
+      "registrado_em": "2026-12-12T16:17:03.000Z",
+      "status_http": "200",
+      "latencia_ms": "157.0",
+      "probabilidade_risco": null,
+      "faixa_risco": null,
+      "erro": "ida: 15 fora da faixa 0 a 10"
+    },
+    {
+      "registrado_em": "2026-12-12T16:17:32.000Z",
+      "status_http": "400",
+      "latencia_ms": "157.0",
+      "probabilidade_risco": null,
+      "faixa_risco": null,
+      "erro": "Invalid input. Data is not compatible with model signature. Failed to convert column ida to type 'float64'. Error: 'could not convert string to float: 'abc''"
+    },
+    {
+      "registrado_em": "2026-12-12T16:22:56.000Z",
+      "status_http": "200",
+      "latencia_ms": "217.0",
+      "probabilidade_risco": "0.8855",
+      "faixa_risco": "alto",
+      "erro": null
+    },
+    {
+      "registrado_em": "2026-12-12T16:23:20.000Z",
+      "status_http": "200",
+      "latencia_ms": "151.0",
+      "probabilidade_risco": null,
+      "faixa_risco": null,
+      "erro": "ida: 15 fora da faixa 0 a 10"
+    },
+    {
+      "registrado_em": "2026-12-12T16:23:46.000Z",
+      "status_http": "200",
+      "latencia_ms": "178.0",
+      "probabilidade_risco": "0.0053",
+      "faixa_risco": "baixo",
+      "erro": null
+    }
+  ]
+}

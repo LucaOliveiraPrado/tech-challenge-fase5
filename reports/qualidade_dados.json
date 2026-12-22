@@ -1,0 +1,433 @@
+{
+  "versao_features": 1,
+  "qualidade": {
+    "linhas_entrada": 4092,
+    "linhas_limpas": 4092,
+    "linhas_quarentena": 0,
+    "taxa_quarentena": 0.0,
+    "limite_quarentena": 0.05,
+    "aprovado": true,
+    "regras": [
+      {
+        "regra": "chave_duplicada",
+        "severidade": "critica",
+        "descricao": "(ra, ano) deve ser único",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "tipo_ra_invalido",
+        "severidade": "critica",
+        "descricao": "RA no formato RA-<número>",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "fase_fora_do_dominio",
+        "severidade": "critica",
+        "descricao": "fase equivalente entre 0 e 9",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "genero_invalido",
+        "severidade": "critica",
+        "descricao": "gênero reconhecido após normalização",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_iaa",
+        "severidade": "critica",
+        "descricao": "iaa entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_ieg",
+        "severidade": "critica",
+        "descricao": "ieg entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_ips",
+        "severidade": "critica",
+        "descricao": "ips entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_ipp",
+        "severidade": "critica",
+        "descricao": "ipp entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_ida",
+        "severidade": "critica",
+        "descricao": "ida entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_ipv",
+        "severidade": "critica",
+        "descricao": "ipv entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_ian",
+        "severidade": "critica",
+        "descricao": "ian entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_inde",
+        "severidade": "critica",
+        "descricao": "inde entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_mat",
+        "severidade": "critica",
+        "descricao": "mat entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_por",
+        "severidade": "critica",
+        "descricao": "por entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_ing",
+        "severidade": "critica",
+        "descricao": "ing entre 0.0 e 10.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_idade",
+        "severidade": "critica",
+        "descricao": "idade entre 5.0 e 30.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "faixa_defasagem",
+        "severidade": "critica",
+        "descricao": "defasagem entre -8.0 e 5.0 (tolerância 0.01)",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "pedra_fora_do_dominio",
+        "severidade": "critica",
+        "descricao": "Pedra no domínio oficial",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "arredondamento_iaa",
+        "severidade": "alerta",
+        "descricao": "iaa até 0.01 acima de 10, limitado a 10",
+        "violacoes": 122,
+        "por_ano": {
+          "2024": 122
+        }
+      },
+      {
+        "regra": "arredondamento_ipv",
+        "severidade": "alerta",
+        "descricao": "ipv até 0.01 acima de 10, limitado a 10",
+        "violacoes": 26,
+        "por_ano": {
+          "2023": 26
+        }
+      },
+      {
+        "regra": "casa_magica_formula_propria",
+        "severidade": "informativa",
+        "descricao": "Fase 11 em 2025: INDE com fórmula própria, fora da checagem de fórmula",
+        "violacoes": 30,
+        "por_ano": {
+          "2025": 30
+        }
+      },
+      {
+        "regra": "inde_diverge_formula",
+        "severidade": "alerta",
+        "descricao": "INDE difere da fórmula oficial (fases 0 a 7) em mais de 0,01",
+        "violacoes": 47,
+        "por_ano": {
+          "2023": 47
+        }
+      },
+      {
+        "regra": "ian_diverge_defasagem",
+        "severidade": "alerta",
+        "descricao": "IAN difere da regra oficial a partir da defasagem",
+        "violacoes": 0,
+        "por_ano": {}
+      },
+      {
+        "regra": "inde_ausente",
+        "severidade": "alerta",
+        "descricao": "INDE do ano não informado",
+        "violacoes": 185,
+        "por_ano": {
+          "2023": 83,
+          "2024": 102
+        }
+      }
+    ],
+    "nulos_por_ano": {
+      "2022": {
+        "ipp": 1.0,
+        "mat": 0.0023,
+        "por": 0.0023,
+        "ing": 0.6709,
+        "inde_ano_anterior_planilha": 1.0,
+        "pedra_ano_anterior_planilha": 0.4628
+      },
+      "2023": {
+        "inde": 0.0819,
+        "pedra": 0.0819,
+        "pedra_ord": 0.0819,
+        "iaa": 0.0621,
+        "ieg": 0.075,
+        "ips": 0.068,
+        "ipp": 0.075,
+        "ida": 0.0759,
+        "ipv": 0.075,
+        "mat": 0.0759,
+        "por": 0.0759,
+        "ing": 0.6706,
+        "n_avaliacoes": 0.075,
+        "ponto_virada": 1.0,
+        "inde_ano_anterior_planilha": 0.4083,
+        "pedra_ano_anterior_planilha": 0.4083
+      },
+      "2024": {
+        "instituicao": 0.0009,
+        "inde": 0.0882,
+        "pedra": 0.0882,
+        "pedra_ord": 0.0882,
+        "iaa": 0.0882,
+        "ips": 0.0882,
+        "ipp": 0.0882,
+        "ida": 0.0874,
+        "ipv": 0.0882,
+        "mat": 0.0908,
+        "por": 0.0917,
+        "ing": 0.59,
+        "ponto_virada": 1.0,
+        "inde_ano_anterior_planilha": 0.4031,
+        "pedra_ano_anterior_planilha": 0.4031
+      },
+      "2025": {
+        "instituicao": 0.0009,
+        "mat": 0.0282,
+        "por": 0.0282,
+        "ing": 0.5518,
+        "n_avaliacoes": 0.0282,
+        "ponto_virada": 1.0,
+        "inde_ano_anterior_planilha": 0.29,
+        "pedra_ano_anterior_planilha": 0.29
+      }
+    },
+    "distribuicao_pedra_por_ano": {
+      "2022": {
+        "ametista": 348,
+        "agata": 250,
+        "quartzo": 132,
+        "topazio": 130
+      },
+      "2023": {
+        "ametista": 381,
+        "agata": 246,
+        "topazio": 232,
+        "quartzo": 72
+      },
+      "2024": {
+        "ametista": 391,
+        "topazio": 326,
+        "agata": 225,
+        "quartzo": 112
+      },
+      "2025": {
+        "ametista": 354,
+        "topazio": 340,
+        "agata": 243,
+        "quartzo": 125
+      }
+    }
+  },
+  "anomalias_na_origem": {
+    "2022": {
+      "idade_gravada_como_data": 0,
+      "pedra_fora_do_dominio_original": {},
+      "inde_nao_numerico": 0
+    },
+    "2023": {
+      "inde_nao_numerico": 0,
+      "pedra_fora_do_dominio_original": {},
+      "idade_gravada_como_data": 399
+    },
+    "2024": {
+      "inde_nao_numerico": 38,
+      "pedra_fora_do_dominio_original": {
+        "INCLUIR": 38
+      },
+      "idade_gravada_como_data": 0
+    },
+    "2025": {
+      "inde_nao_numerico": 0,
+      "pedra_fora_do_dominio_original": {},
+      "idade_gravada_como_data": 0
+    }
+  },
+  "ligacao": [
+    {
+      "transicao": "2022->2023",
+      "metodo": "ra",
+      "alunos_t": 860,
+      "alunos_t1": 1014,
+      "pares": 600,
+      "taxa_ligacao_sobre_t": 0.6977,
+      "nasc_confere": 0.9917,
+      "genero_confere": 0.98,
+      "ingresso_confere": 1.0
+    },
+    {
+      "transicao": "2023->2024",
+      "metodo": "ra",
+      "alunos_t": 1014,
+      "alunos_t1": 1156,
+      "pares": 765,
+      "taxa_ligacao_sobre_t": 0.7544,
+      "nasc_confere": 0.9961,
+      "genero_confere": 1.0,
+      "ingresso_confere": 0.7399
+    },
+    {
+      "transicao": "2024->2025",
+      "metodo": "chave_nasc_genero_inde",
+      "alunos_t": 1156,
+      "alunos_t1": 1062,
+      "pares": 752,
+      "taxa_ligacao_sobre_t": 0.6505,
+      "nasc_confere": 1.0,
+      "genero_confere": 1.0,
+      "ingresso_confere": 0.9973
+    }
+  ],
+  "funil_populacao": {
+    "pares_ligados": 2117,
+    "apos_checar_nascimento_e_genero": 2097,
+    "apos_restringir_fase_escolar_em_t": 2038,
+    "apos_exigir_inde_em_t": 2022,
+    "apos_exigir_pedra_em_t1": 1980
+  },
+  "conjuntos": {
+    "treino": {
+      "linhas": 1228,
+      "estudantes": 809,
+      "positivos": 123,
+      "prevalencia": 0.1002,
+      "transicoes": [
+        "2022->2023",
+        "2023->2024"
+      ]
+    },
+    "teste": {
+      "linhas": 752,
+      "estudantes": 752,
+      "positivos": 100,
+      "prevalencia": 0.133,
+      "transicoes": [
+        "2024->2025"
+      ]
+    }
+  },
+  "cobertura_features": {
+    "treino": {
+      "iaa": 1.0,
+      "ieg": 1.0,
+      "ips": 1.0,
+      "ipp": 0.5497,
+      "ida": 1.0,
+      "ipv": 1.0,
+      "ian": 1.0,
+      "inde": 1.0,
+      "pedra_ord": 1.0,
+      "mat": 1.0,
+      "por": 1.0,
+      "ing": 0.2915,
+      "defasagem": 1.0,
+      "fase_equiv": 1.0,
+      "idade": 1.0,
+      "anos_no_programa": 1.0,
+      "inde_ano_anterior": 0.351,
+      "pedra_ano_anterior_ord": 0.5969,
+      "delta_inde": 0.351,
+      "escola_publica": 1.0,
+      "tem_historico": 1.0
+    },
+    "teste": {
+      "iaa": 1.0,
+      "ieg": 1.0,
+      "ips": 1.0,
+      "ipp": 1.0,
+      "ida": 1.0,
+      "ipv": 1.0,
+      "ian": 1.0,
+      "inde": 1.0,
+      "pedra_ord": 1.0,
+      "mat": 0.9973,
+      "por": 0.996,
+      "ing": 0.4215,
+      "defasagem": 1.0,
+      "fase_equiv": 1.0,
+      "idade": 1.0,
+      "anos_no_programa": 1.0,
+      "inde_ano_anterior": 0.6622,
+      "pedra_ano_anterior_ord": 0.6622,
+      "delta_inde": 0.6622,
+      "escola_publica": 1.0,
+      "tem_historico": 1.0
+    }
+  },
+  "n_avaliacoes_por_ano": {
+    "2022": {
+      "2": 236,
+      "3": 341,
+      "4": 283
+    },
+    "2023": {
+      "2": 231,
+      "3": 373,
+      "4": 334,
+      "ausente": 76
+    },
+    "2024": {
+      "0": 127,
+      "2": 236,
+      "3": 386,
+      "4": 259,
+      "5": 142,
+      "6": 6
+    },
+    "2025": {
+      "6": 1032,
+      "ausente": 30
+    }
+  }
+}

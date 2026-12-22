@@ -1,11 +1,12 @@
 # Plano BDD: Datathon Fase 5 (Passos Mágicos + Databricks)
 
 Pós Tech FIAP, trilha AI Scientist. Autor: Luca Oliveira Prado.
-Versão 0.4, 12/12/2026. Status:
+Versão 1.0, 22/12/2026. Este é o plano de trabalho, escrito antes da execução. Onde ele difere
+do que foi entregue, valem o README e o log de decisões (`reports/decisoes_tecnicas.md`). Status:
 - base baixada em `data/raw/` (fonte oficial: github.com/FIAP/Pos_Tech_DTAT, pasta "Fase 5/Datathon");
 - **alvo decidido (D1: Pedra Quartzo em t+1)**, ver `docs/problema_e_alvo.md`;
-- F1 concluída; F3 e F4 implementadas e testadas localmente (`docs/transformacoes.md`), faltando levar para tabelas Delta;
-- F10 (gate) congelado na tag `gate-v1`; módulos de avaliação e treino prontos e testados com dados sintéticos;
+- **M1 concluído**: ingestão, qualidade, alvo e features (`docs/transformacoes.md`), em tabelas Delta desde o M2;
+- gate congelado na tag `gate-v1` antes de qualquer treino;
 - **F0 concluída**: workspace Free Edition criado, CLI autenticado, matriz em `docs/ambiente_databricks.md`;
 - **M2 concluído (esqueleto ponta a ponta)**: pipeline bronze/silver/gold como job do bundle, modelo versão 1 no Unity Catalog, endpoint `radar-apoio-pedagogico` servindo, 9 de 9 casos do cliente conforme (`docs/deploy_e_consumo.md`);
 - **M3 concluído (run oficial)**:
@@ -29,15 +30,15 @@ Versão 0.4, 12/12/2026. Status:
   - CI no GitHub em cada push e pull request;
 - **M6 concluído (apresentação e vídeo, aprovado pelo usuário em 2026-12-16)**:
   - roteiro em `reports/roteiro_video.md`: 15 blocos e 583 palavras, perto de 3:45 no ritmo da gravação da Fase 4;
-  - apresentação de 16 slides (problema, arquitetura, escolhas técnicas, avaliação, deploy, riscos e próximos passos), exportável em PDF;
+  - apresentação de 17 slides (problema, arquitetura, escolhas técnicas, avaliação, deploy, riscos e próximos passos), exportável em PDF;
   - voz gravada pelo usuário em 15 blocos, tratada (cliques de teclado removidos pelo detector de voz, 3 tentativas erradas cortadas, pausas pela pontuação, volume em -16 LUFS) e conferida por transcrição;
   - vídeo montado com 4:21: animações rápidas que começam antes da fala, 2,5 s de leitura depois da última animação de cada cena, slides animados e telas reais da Databricks (job, MLflow, Unity Catalog, endpoint, App e monitoramento) com zoom, realce e cursor, e dados pessoais borrados;
   - scripts de montagem em `scripts/video/`, para remontar se alguma fala for regravada;
   - PDF da apresentação (17 slides) gerado localmente a partir do deck;
-- **M7 em andamento (entrega)**:
-  - pacote em `entregavel/` (fora do git): vídeo, PDF e rascunho do TXT com link e minuto do vídeo para cada entregável;
-  - PR para `develop`, release para `main` e release `v1.0` com o vídeo e o PDF;
-  - o envio do TXT no FIAP ON é do aluno.
+- **M7 concluído (entrega)**:
+  - release `v1.0` na `main` com o vídeo e o PDF, e repositório público;
+  - telas da Databricks em `docs/evidencias/`;
+  - TXT com link e minuto do vídeo para cada entregável.
 
 > Este documento é o contrato de trabalho do projeto. Cada etapa vira uma
 > **Funcionalidade** com cenários Dado/Quando/Então que funcionam como critério
@@ -990,7 +991,7 @@ Funcionalidade: Pacote de entrega completo e sem segredos
 
 ---
 
-## 6. O que vamos fazer além do mínimo (para buscar nota máxima)
+## 6. O que vai além do mínimo pedido
 
 | Extra | Critério que fortalece |
 |---|---|
@@ -1031,8 +1032,6 @@ maior peso (deploy, 25%), e só depois sofisticar a modelagem.
 | M6 | Roteiro, sua gravação, montagem do vídeo | F17 | MP4 com até 5:00 |
 | M7 | TXT, revisão final, repositório público | F18 | entrega enviada |
 
-As datas entram aqui quando soubermos o prazo de entrega.
-
 ---
 
 ## 8. Riscos e planos B
@@ -1066,19 +1065,3 @@ Fonte: https://docs.databricks.com/aws/en/getting-started/free-edition-limitatio
 - Todo número citado no README, nos slides e no vídeo vem de um JSON gerado.
 - Nenhum segredo ou dado pessoal no repositório, no TXT, no App ou no vídeo.
 - O avaliador chega a qualquer evidência a partir do TXT em até dois cliques.
-
----
-
-## 10. O que depende de você
-
-1. ~~Base de dados e dicionário~~: feito em 11/12/2026 a partir do link do
-   GitHub da FIAP na página 9 do PDF (base, dicionário antigo e os dois
-   documentos "PEDE: Pontos importantes").
-2. **Prazo de entrega** e forma de envio.
-3. **Conta no Databricks Free Edition** (o cadastro é seu) e o login do CLI, que
-   é um clique no navegador quando eu rodar `databricks auth login`.
-4. Confirmar se o grupo é só você (como na Fase 4).
-5. Materiais extras da fase, se existirem: aulas de Databricks, orientações dos
-   professores, FAQ ou avisos sobre a versão da base.
-6. Na reta final: aprovar o roteiro, gravar a voz e, se topar, um trecho curto
-   de webcam para a abertura.
